@@ -1,0 +1,22 @@
+/* Spotify desktop - compact account controls. Keep native window hit areas intact. */
+.Root__globalNav .N9r2VuXMBlhRSVF5dCek > :first-child:not(:empty) {
+  border-radius: 999px !important;
+  background: rgba(15,18,22,.32) !important;
+  box-shadow: 0 0 0 4px rgba(15,18,22,.32), 0 0 0 5px rgba(255,255,255,.13), 0 4px 14px rgba(0,0,0,.12) !important;
+}
+.Root__globalNav .N9r2VuXMBlhRSVF5dCek > :first-child button:not([aria-pressed=true]):not([aria-expanded=true]):not(:disabled) {
+  color: rgba(255,255,255,.88) !important;
+}
+.Root__globalNav .N9r2VuXMBlhRSVF5dCek :is(.main-topBar-buddyFeed,.main-userWidget-box,button[data-testid="whats-new-feed-button"]) {
+  border-radius: 50% !important;
+  box-shadow: none !important;
+  transition: background-color .15s ease, color .15s ease;
+}
+.Root__globalNav .N9r2VuXMBlhRSVF5dCek :is(.main-topBar-buddyFeed,.main-userWidget-box,button[data-testid="whats-new-feed-button"]):hover {
+  background-color: rgba(255,255,255,.16) !important;
+}
+.Root__globalNav .N9r2VuXMBlhRSVF5dCek > .CCIGxtpAreSdwWRo14FE {
+  background: transparent !important;
+  box-shadow: none !important;
+  border: none !important;
+}
