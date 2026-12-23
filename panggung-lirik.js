@@ -6,15 +6,418 @@
   let latinModule;
   let latinModuleRequest;
 
+  // Bundled readers load only when Romanize is first used.
+  function bundledReader() {
+/*! Panggung Lirik — offline romanization assets.
+
+Aromanize 0.1.5
+
+MIT License
+
+Copyright (c) 2017 Fajar Chandra 
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+*/
+/*! Panggung Lirik — offline romanization assets.
+
+Kuroshiro 1.2.1
+
+The MIT License (MIT)
+
+Copyright (c) 2015-2026 Hexen Qi <hexenq@gmail.com>
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+Kuromoji 0.1.2
+
+Apache License
+                           Version 2.0, January 2004
+                        http://www.apache.org/licenses/
+
+   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
+
+   1. Definitions.
+
+      "License" shall mean the terms and conditions for use, reproduction,
+      and distribution as defined by Sections 1 through 9 of this document.
+
+      "Licensor" shall mean the copyright owner or entity authorized by
+      the copyright owner that is granting the License.
+
+      "Legal Entity" shall mean the union of the acting entity and all
+      other entities that control, are controlled by, or are under common
+      control with that entity. For the purposes of this definition,
+      "control" means (i) the power, direct or indirect, to cause the
+      direction or management of such entity, whether by contract or
+      otherwise, or (ii) ownership of fifty percent (50%) or more of the
+      outstanding shares, or (iii) beneficial ownership of such entity.
+
+      "You" (or "Your") shall mean an individual or Legal Entity
+      exercising permissions granted by this License.
+
+      "Source" form shall mean the preferred form for making modifications,
+      including but not limited to software source code, documentation
+      source, and configuration files.
+
+      "Object" form shall mean any form resulting from mechanical
+      transformation or translation of a Source form, including but
+      not limited to compiled object code, generated documentation,
+      and conversions to other media types.
+
+      "Work" shall mean the work of authorship, whether in Source or
+      Object form, made available under the License, as indicated by a
+      copyright notice that is included in or attached to the work
+      (an example is provided in the Appendix below).
+
+      "Derivative Works" shall mean any work, whether in Source or Object
+      form, that is based on (or derived from) the Work and for which the
+      editorial revisions, annotations, elaborations, or other modifications
+      represent, as a whole, an original work of authorship. For the purposes
+      of this License, Derivative Works shall not include works that remain
+      separable from, or merely link (or bind by name) to the interfaces of,
+      the Work and Derivative Works thereof.
+
+      "Contribution" shall mean any work of authorship, including
+      the original version of the Work and any modifications or additions
+      to that Work or Derivative Works thereof, that is intentionally
+      submitted to Licensor for inclusion in the Work by the copyright owner
+      or by an individual or Legal Entity authorized to submit on behalf of
+      the copyright owner. For the purposes of this definition, "submitted"
+      means any form of electronic, verbal, or written communication sent
+      to the Licensor or its representatives, including but not limited to
+      communication on electronic mailing lists, source code control systems,
+      and issue tracking systems that are managed by, or on behalf of, the
+      Licensor for the purpose of discussing and improving the Work, but
+      excluding communication that is conspicuously marked or otherwise
+      designated in writing by the copyright owner as "Not a Contribution."
+
+      "Contributor" shall mean Licensor and any individual or Legal Entity
+      on behalf of whom a Contribution has been received by Licensor and
+      subsequently incorporated within the Work.
+
+   2. Grant of Copyright License. Subject to the terms and conditions of
+      this License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      copyright license to reproduce, prepare Derivative Works of,
+      publicly display, publicly perform, sublicense, and distribute the
+      Work and such Derivative Works in Source or Object form.
+
+   3. Grant of Patent License. Subject to the terms and conditions of
+      this License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      (except as stated in this section) patent license to make, have made,
+      use, offer to sell, sell, import, and otherwise transfer the Work,
+      where such license applies only to those patent claims licensable
+      by such Contributor that are necessarily infringed by their
+      Contribution(s) alone or by combination of their Contribution(s)
+      with the Work to which such Contribution(s) was submitted. If You
+      institute patent litigation against any entity (including a
+      cross-claim or counterclaim in a lawsuit) alleging that the Work
+      or a Contribution incorporated within the Work constitutes direct
+      or contributory patent infringement, then any patent licenses
+      granted to You under this License for that Work shall terminate
+      as of the date such litigation is filed.
+
+   4. Redistribution. You may reproduce and distribute copies of the
+      Work or Derivative Works thereof in any medium, with or without
+      modifications, and in Source or Object form, provided that You
+      meet the following conditions:
+
+      (a) You must give any other recipients of the Work or
+          Derivative Works a copy of this License; and
+
+      (b) You must cause any modified files to carry prominent notices
+          stating that You changed the files; and
+
+      (c) You must retain, in the Source form of any Derivative Works
+          that You distribute, all copyright, patent, trademark, and
+          attribution notices from the Source form of the Work,
+          excluding those notices that do not pertain to any part of
+          the Derivative Works; and
+
+      (d) If the Work includes a "NOTICE" text file as part of its
+          distribution, then any Derivative Works that You distribute must
+          include a readable copy of the attribution notices contained
+          within such NOTICE file, excluding those notices that do not
+          pertain to any part of the Derivative Works, in at least one
+          of the following places: within a NOTICE text file distributed
+          as part of the Derivative Works; within the Source form or
+          documentation, if provided along with the Derivative Works; or,
+          within a display generated by the Derivative Works, if and
+          wherever such third-party notices normally appear. The contents
+          of the NOTICE file are for informational purposes only and
+          do not modify the License. You may add Your own attribution
+          notices within Derivative Works that You distribute, alongside
+          or as an addendum to the NOTICE text from the Work, provided
+          that such additional attribution notices cannot be construed
+          as modifying the License.
+
+      You may add Your own copyright statement to Your modifications and
+      may provide additional or different license terms and conditions
+      for use, reproduction, or distribution of Your modifications, or
+      for any such Derivative Works as a whole, provided Your use,
+      reproduction, and distribution of the Work otherwise complies with
+      the conditions stated in this License.
+
+   5. Submission of Contributions. Unless You explicitly state otherwise,
+      any Contribution intentionally submitted for inclusion in the Work
+      by You to the Licensor shall be under the terms and conditions of
+      this License, without any additional terms or conditions.
+      Notwithstanding the above, nothing herein shall supersede or modify
+      the terms of any separate license agreement you may have executed
+      with Licensor regarding such Contributions.
+
+   6. Trademarks. This License does not grant permission to use the trade
+      names, trademarks, service marks, or product names of the Licensor,
+      except as required for reasonable and customary use in describing the
+      origin of the Work and reproducing the content of the NOTICE file.
+
+   7. Disclaimer of Warranty. Unless required by applicable law or
+      agreed to in writing, Licensor provides the Work (and each
+      Contributor provides its Contributions) on an "AS IS" BASIS,
+      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or
+      implied, including, without limitation, any warranties or conditions
+      of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A
+      PARTICULAR PURPOSE. You are solely responsible for determining the
+      appropriateness of using or redistributing the Work and assume any
+      risks associated with Your exercise of permissions under this License.
+
+   8. Limitation of Liability. In no event and under no legal theory,
+      whether in tort (including negligence), contract, or otherwise,
+      unless required by applicable law (such as deliberate and grossly
+      negligent acts) or agreed to in writing, shall any Contributor be
+      liable to You for damages, including any direct, indirect, special,
+      incidental, or consequential damages of any character arising as a
+      result of this License or out of the use or inability to use the
+      Work (including but not limited to damages for loss of goodwill,
+      work stoppage, computer failure or malfunction, or any and all
+      other commercial damages or losses), even if such Contributor
+      has been advised of the possibility of such damages.
+
+   9. Accepting Warranty or Additional Liability. While redistributing
+      the Work or Derivative Works thereof, You may choose to offer,
+      and charge a fee for, acceptance of support, warranty, indemnity,
+      or other liability obligations and/or rights consistent with this
+      License. However, in accepting such obligations, You may act only
+      on Your own behalf and on Your sole responsibility, not on behalf
+      of any other Contributor, and only if You agree to indemnify,
+      defend, and hold each Contributor harmless for any liability
+      incurred by, or claims asserted against, such Contributor by reason
+      of your accepting any such warranty or additional liability.
+
+   END OF TERMS AND CONDITIONS
+
+   APPENDIX: How to apply the Apache License to your work.
+
+      To apply the Apache License to your work, attach the following
+      boilerplate notice, with the fields enclosed by brackets "[]"
+      replaced with your own identifying information. (Don't include
+      the brackets!)  The text should be enclosed in the appropriate
+      comment syntax for the file format. We also recommend that a
+      file or class name and description of purpose be included on the
+      same "printed page" as the copyright notice for easier
+      identification within third-party archives.
+
+   Copyright [yyyy] [name of copyright owner]
+
+   Licensed under the Apache License, Version 2.0 (the "License");
+   you may not use this file except in compliance with the License.
+   You may obtain a copy of the License at
+
+       http://www.apache.org/licenses/LICENSE-2.0
+
+   Unless required by applicable law or agreed to in writing, software
+   distributed under the License is distributed on an "AS IS" BASIS,
+   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   See the License for the specific language governing permissions and
+   limitations under the License.
+
+Kuromoji notices and bundled MeCab IPADIC dictionary
+
+Library dependencies
+====================
+
+This software includes a binary and/or source version of data from
+
+* mecab-ipadic-2.7.0-20070801
+
+which can be obtained from
+
+http://atilika.com/releases/mecab-ipadic/mecab-ipadic-2.7.0-20070801.tar.gz
+
+or
+
+http://jaist.dl.sourceforge.net/project/mecab/mecab-ipadic/2.7.0-20070801/mecab-ipadic-2.7.0-20070801.tar.gz
+
+
+
+Copyright and license
+=====================
+
+
+mecab-ipadic-2.7.0-20070801
+---------------------------
+
+Copyright 2000, 2001, 2002, 2003 Nara Institute of Science
+and Technology.  All Rights Reserved.
+
+Use, reproduction, and distribution of this software is permitted.
+Any copy of this software, whether in its original form or modified,
+must include both the above copyright notice and the following
+paragraphs.
+
+Nara Institute of Science and Technology (NAIST),
+the copyright holders, disclaims all warranties with regard to this
+software, including all implied warranties of merchantability and
+fitness, in no event shall NAIST be liable for
+any special, indirect or consequential damages or any damages
+whatsoever resulting from loss of use, data or profits, whether in an
+action of contract, negligence or other tortuous action, arising out
+of or in connection with the use or performance of this software.
+
+A large portion of the dictionary entries
+originate from ICOT Free Software.  The following conditions for ICOT
+Free Software applies to the current dictionary as well.
+
+Each User may also freely distribute the Program, whether in its
+original form or modified, to any third party or parties, PROVIDED
+that the provisions of Section 3 ("NO WARRANTY") will ALWAYS appear
+on, or be attached to, the Program, which is distributed substantially
+in the same form as set out herein and that such intended
+distribution, if actually made, will neither violate or otherwise
+contravene any of the laws and regulations of the countries having
+jurisdiction over the User or the intended distribution itself.
+
+NO WARRANTY
+
+The program was produced on an experimental basis in the course of the
+research and development conducted during the project and is provided
+to users as so produced on an experimental basis.  Accordingly, the
+program is provided without any warranty whatsoever, whether express,
+implied, statutory or otherwise.  The term "warranty" used herein
+includes, but is not limited to, any warranty of the quality,
+performance, merchantability and fitness for a particular purpose of
+the program and the nonexistence of any infringement or violation of
+any right of any third party.
+
+Each user of the program will agree and understand, and be deemed to
+have agreed and understood, that there is no warranty whatsoever for
+the program and, accordingly, the entire risk arising from or
+otherwise connected with the program is assumed by the user.
+
+Therefore, neither ICOT, the copyright holder, or any other
+organization that participated in or was otherwise related to the
+development of the program and their respective officials, directors,
+officers and other employees shall be held liable for any and all
+damages, including, without limitation, general, special, incidental
+and consequential damages, arising out of or otherwise in connection
+with the use or inability to use the program or any product, material
+or result produced or otherwise obtained by using the program,
+regardless of whether they have been advised of, or otherwise had
+knowledge of, the possibility of such damages at any time during the
+project or thereafter.  Each user will be deemed to have agreed to the
+foregoing by his or her commencement of use of the program.  The term
+"use" as used herein includes, but is not limited to, the use,
+modification, copying and distribution of the program and the
+production of secondary products from the program.
+
+In the case where the program, whether in its original form or
+modified, was distributed or delivered to or received by a user from
+any person, organization or entity other than ICOT, unless it makes or
+grants independently of ICOT any specific warranty to the user in
+writing, such person, organization or entity, will also be exempted
+from and not be held liable to the user for any such damages as noted
+above as far as the program is concerned.
+˜˜
+
+doublearray
+
+The MIT License (MIT)
+
+Copyright (c) 2014 Takuya Asano
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+*/
+var readings=(()=>{var fr=Object.create;var G=Object.defineProperty;var lr=Object.getOwnPropertyDescriptor;var cr=Object.getOwnPropertyNames;var pr=Object.getPrototypeOf,yr=Object.prototype.hasOwnProperty;var pt=(t=>typeof require<"u"?require:typeof Proxy<"u"?new Proxy(t,{get:(r,n)=>(typeof require<"u"?require:r)[n]}):t)(function(t){if(typeof require<"u")return require.apply(this,arguments);throw Error('Dynamic require of "'+t+'" is not supported')});var yt=(t,r)=>()=>(t&&(r=t(t=0)),r);var C=(t,r)=>()=>(r||t((r={exports:{}}).exports,r),r.exports),gt=(t,r)=>{for(var n in r)G(t,n,{get:r[n],enumerable:!0})},mt=(t,r,n,e)=>{if(r&&typeof r=="object"||typeof r=="function")for(let a of cr(r))!yr.call(t,a)&&a!==n&&G(t,a,{get:()=>r[a],enumerable:!(e=lr(r,a))||e.enumerable});return t};var Q=(t,r,n)=>(n=t!=null?fr(pr(t)):{},mt(r||!t||!t.__esModule?G(n,"default",{value:t,enumerable:!0}):n,t)),gr=t=>mt(G({},"__esModule",{value:!0}),t);var vt=C((tn,$)=>{var z={rules:{hangul:{rr:{cho:{\u1100:"g",\u1101:"kk",\u1102:"n",\u1103:"d",\u1104:"tt",\u1105:"r",\u1106:"m",\u1107:"b",\u1108:"pp",\u1109:"s",\u110A:"ss",\u110B:"",\u110C:"j",\u110D:"jj",\u110E:"ch",\u110F:"k",\u1110:"t",\u1111:"p",\u1112:"h"},jung:{\u1161:"a",\u1162:"ae",\u1163:"ya",\u1164:"yae",\u1165:"eo",\u1166:"e",\u1167:"yeo",\u1168:"ye",\u1169:"o",\u116A:"wa",\u116B:"wae",\u116C:"oe",\u116D:"yo",\u116E:"u",\u116F:"wo",\u1170:"we",\u1171:"wi",\u1172:"yu",\u1173:"eu",\u1174:"eui",\u1175:"i"},jong:{\u11A8:"k",\u11A8\u110B:"g",\u11A8\u1102:"ngn",\u11A8\u1105:"ngn",\u11A8\u1106:"ngm",\u11A8\u1112:"kh",\u11A9:"kk",\u11A9\u110B:"kg",\u11A9\u1102:"ngn",\u11A9\u1105:"ngn",\u11A9\u1106:"ngm",\u11A9\u1112:"kh",\u11AA:"k",\u11AA\u110B:"ks",\u11AA\u1102:"ngn",\u11AA\u1105:"ngn",\u11AA\u1106:"ngm",\u11AA\u1112:"kch",\u11AB:"n",\u11AB\u1105:"ll",\u11AC:"n",\u11AC\u110B:"nj",\u11AC\u1102:"nn",\u11AC\u1105:"nn",\u11AC\u1106:"nm",\u11AC\u314E:"nch",\u11AD:"n",\u11AD\u110B:"nh",\u11AD\u1105:"nn",\u11AE:"t",\u11AE\u110B:"d",\u11AE\u1102:"nn",\u11AE\u1105:"nn",\u11AE\u1106:"nm",\u11AE\u1112:"th",\u11AF:"l",\u11AF\u110B:"r",\u11AF\u1102:"ll",\u11B0:"k",\u11B0\u110B:"lg",\u11B0\u1102:"ngn",\u11B0\u1105:"ngn",\u11B0\u1106:"ngm",\u11B0\u1112:"lkh",\u11B1:"m",\u11B1\u110B:"lm",\u11B1\u1102:"mn",\u11B1\u1105:"mn",\u11B1\u1106:"mm",\u11B1\u1112:"lmh",\u11B2:"p",\u11B2\u110B:"lb",\u11B2\u1102:"mn",\u11B2\u1105:"mn",\u11B2\u1106:"mm",\u11B2\u1112:"lph",\u11B3:"t",\u11B3\u110B:"ls",\u11B3\u1102:"nn",\u11B3\u1105:"nn",\u11B3\u1106:"nm",\u11B3\u1112:"lsh",\u11B4:"t",\u11B4\u110B:"lt",\u11B4\u1102:"nn",\u11B4\u1105:"nn",\u11B4\u1106:"nm",\u11B4\u1112:"lth",\u11B5:"p",\u11B5\u110B:"lp",\u11B5\u1102:"mn",\u11B5\u1105:"mn",\u11B5\u1106:"mm",\u11B5\u1112:"lph",\u11B6:"l",\u11B6\u110B:"lh",\u11B6\u1102:"ll",\u11B6\u1105:"ll",\u11B6\u1106:"lm",\u11B6\u1112:"lh",\u11B7:"m",\u11B7\u1105:"mn",\u11B8:"p",\u11B8\u110B:"b",\u11B8\u1102:"mn",\u11B8\u1105:"mn",\u11B8\u1106:"mm",\u11B8\u1112:"ph",\u11B9:"p",\u11B9\u110B:"ps",\u11B9\u1102:"mn",\u11B9\u1105:"mn",\u11B9\u1106:"mm",\u11B9\u1112:"psh",\u11BA:"t",\u11BA\u110B:"s",\u11BA\u1102:"nn",\u11BA\u1105:"nn",\u11BA\u1106:"nm",\u11BA\u1112:"sh",\u11BB:"t",\u11BB\u110B:"ss",\u11BB\u1102:"tn",\u11BB\u1105:"tn",\u11BB\u1106:"nm",\u11BB\u1112:"th",\u11BC:"ng",\u11BD:"t",\u11BD\u110B:"j",\u11BD\u1102:"nn",\u11BD\u1105:"nn",\u11BD\u1106:"nm",\u11BD\u1112:"ch",\u11BE:"t",\u11BE\u110B:"ch",\u11BE\u1102:"nn",\u11BE\u1105:"nn",\u11BE\u1106:"nm",\u11BE\u1112:"ch",\u11BF:"k",\u11BF\u110B:"k",\u11BF\u1102:"ngn",\u11BF\u1105:"ngn",\u11BF\u1106:"ngm",\u11BF\u1112:"kh",\u11C0:"t",\u11C0\u110B:"t",\u11C0\u1102:"nn",\u11C0\u1105:"nn",\u11C0\u1106:"nm",\u11C0\u1112:"th",\u11C1:"p",\u11C1\u110B:"p",\u11C1\u1102:"mn",\u11C1\u1105:"mn",\u11C1\u1106:"mm",\u11C1\u1112:"ph",\u11C2:"t",\u11C2\u110B:"h",\u11C2\u1102:"nn",\u11C2\u1105:"nn",\u11C2\u1106:"mm",\u11C2\u1112:"t"}},"rr-translit":{cho:{\u1100:"g",\u1101:"kk",\u1102:"n",\u1103:"d",\u1104:"tt",\u1105:"l",\u1106:"m",\u1107:"b",\u1108:"pp",\u1109:"s",\u110A:"ss",\u110B:"",\u110C:"j",\u110D:"jj",\u110E:"ch",\u110F:"k",\u1110:"t",\u1111:"p",\u1112:"h"},jung:{\u1161:"a",\u1162:"ae",\u1163:"ya",\u1164:"yae",\u1165:"eo",\u1166:"e",\u1167:"yeo",\u1168:"ye",\u1169:"o",\u116A:"oa",\u116B:"oae",\u116C:"oi",\u116D:"yo",\u116E:"u",\u116F:"ueo",\u1170:"ue",\u1171:"ui",\u1172:"yu",\u1173:"eu",\u1174:"eui",\u1175:"i"},jong:{\u11A8:"g",\u11A8\u110B:"g-",\u11A9:"kk",\u11A9\u110B:"kk-",\u11AA:"gs",\u11AA\u110B:"gs-",\u11AA\u1109:"gs-s",\u11AB:"n",\u11AB\u110B:"n-",\u11AC:"nj",\u11AC\u110B:"nj-",\u11AC\u110C:"nj-j",\u11AD:"nh",\u11AD\u110B:"nh-",\u11AE:"d",\u11AE\u110B:"d-",\u11AF:"l",\u11AF\u110B:"l-",\u11B0:"lg",\u11B0\u110B:"lg-",\u11B1:"lm",\u11B1\u110B:"lm-",\u11B2:"lb",\u11B2\u110B:"lb-",\u11B3:"ls",\u11B3\u110B:"ls-",\u11B3\u1109:"ls-s",\u11B4:"lt",\u11B4\u110B:"lt-",\u11B5:"lp",\u11B5\u110B:"lp-",\u11B6:"lh",\u11B6\u110B:"lh-",\u11B7:"m",\u11B7\u110B:"m-",\u11B8:"b",\u11B8\u110B:"b-",\u11B9:"bs",\u11B9\u110B:"bs-",\u11B9\u1109:"bs-s",\u11BA:"s",\u11BA\u110B:"s-",\u11BA\u110A:"s-ss",\u11BB:"ss",\u11BB\u110B:"ss-",\u11BB\u1109:"ss-s",\u11BC:"ng",\u11BC\u110B:"ng-",\u11BD:"j",\u11BD\u110B:"j-",\u11BD\u110C:"j-j",\u11BE:"ch",\u11BE\u110B:"ch-",\u11BF:"k",\u11BF\u110B:"k-",\u11C0:"t",\u11C0\u110B:"t-",\u11C1:"p",\u11C1\u110B:"p-",\u11C2:"h",\u11C2\u110B:"h-"}},skats:{hyphen:" ",cho:{\u1100:"L",\u1101:"LL",\u1102:"F",\u1103:"B",\u1104:"BB",\u1105:"V",\u1106:"M",\u1107:"W",\u1108:"WW",\u1109:"G",\u110A:"GG",\u110B:"K",\u110C:"P",\u110D:"PP",\u110E:"C",\u110F:"X",\u1110:"Z",\u1111:"O",\u1112:"J"," ":"  "},jung:{\u1161:"E",\u1162:"EU",\u1163:"I",\u1164:"IU",\u1165:"T",\u1166:"TU",\u1167:"S",\u1168:"SU",\u1169:"A",\u116A:"AE",\u116B:"AEU",\u116C:"AU",\u116D:"N",\u116E:"H",\u116F:"HT",\u1170:"HTU",\u1171:"HU",\u1172:"R",\u1173:"D",\u1174:"DU",\u1175:"U"},jong:{\u11A8:"L",\u11A9:"LL",\u11AA:"LG",\u11AB:"F",\u11AC:"FP",\u11AD:"FJ",\u11AE:"B",\u11AF:"V",\u11B0:"VL",\u11B1:"VM",\u11B2:"VW",\u11B3:"VG",\u11B4:"VZ",\u11B5:"VO",\u11B6:"VJ",\u11B7:"M",\u11B8:"W",\u11B9:"WG",\u11BA:"G",\u11BB:"GG",\u11BC:"K",\u11BD:"P",\u11BE:"C",\u11BF:"X",\u11C0:"Z",\u11C1:"O",\u11C2:"J"}},ebi:{cho:{\u1100:"gh",\u1101:"k",\u1102:"n",\u1103:"dh",\u1104:"t",\u1105:"r",\u1106:"m",\u1107:"bh",\u1108:"p",\u1109:"s",\u110A:"s",\u110B:"",\u110C:"jh",\u110D:"c",\u110E:"ch",\u110F:"kh",\u1110:"th",\u1111:"ph",\u1112:"h"},cho2:{\u1100:"g",\u1101:"k",\u1102:"n",\u1103:"d",\u1104:"t",\u1105:"r",\u1106:"m",\u1107:"b",\u1108:"p",\u1109:"s",\u110A:"s",\u110B:"",\u110C:"j",\u110D:"c",\u110E:"ch",\u110F:"kh",\u1110:"th",\u1111:"ph",\u1112:"h"},jung:{\u1161:"a",\u1162:"\xE8",\u1163:"ya",\u1164:"y\xE8",\u1165:"\xF6",\u1166:"\xE9",\u1167:"y\xF6",\u1168:"y\xE9",\u1169:"o",\u116A:"wa",\u116B:"w\xE8",\u116C:"w\xE9",\u116D:"yo",\u116E:"u",\u116F:"wo",\u1170:"w\xE9",\u1171:"wi",\u1172:"yu",\u1173:"eu",\u1174:"eui",\u1175:"i"},jong:{\u11A8:"k",\u11A8\u110B:"g",\u11A8\u1102:"ngn",\u11A8\u1105:"ngn",\u11A8\u1106:"ngm",\u11A8\u1112:"kh",\u11A9:"k",\u11A9\u110B:"kg",\u11A9\u1102:"ngn",\u11A9\u1105:"ngn",\u11A9\u1106:"ngm",\u11A9\u1112:"kh",\u11AA:"k",\u11AA\u110B:"ks",\u11AA\u1102:"ngn",\u11AA\u1105:"ngn",\u11AA\u1106:"ngm",\u11AA\u1112:"kch",\u11AB:"n",\u11AB\u1105:"ll",\u11AC:"n",\u11AC\u110B:"nj",\u11AC\u1102:"nn",\u11AC\u1105:"nn",\u11AC\u1106:"nm",\u11AC\u314E:"nch",\u11AD:"n",\u11AD\u110B:"nh",\u11AD\u1105:"nn",\u11AE:"t",\u11AE\u110B:"d",\u11AE\u1102:"nn",\u11AE\u1105:"nn",\u11AE\u1106:"nm",\u11AE\u1112:"th",\u11AF:"l",\u11AF\u110B:"r",\u11AF\u1102:"ll",\u11B0:"k",\u11B0\u110B:"lg",\u11B0\u1102:"ngn",\u11B0\u1105:"ngn",\u11B0\u1106:"ngm",\u11B0\u1112:"lkh",\u11B1:"m",\u11B1\u110B:"lm",\u11B1\u1102:"mn",\u11B1\u1105:"mn",\u11B1\u1106:"mm",\u11B1\u1112:"lmh",\u11B2:"p",\u11B2\u110B:"lb",\u11B2\u1102:"mn",\u11B2\u1105:"mn",\u11B2\u1106:"mm",\u11B2\u1112:"lph",\u11B3:"t",\u11B3\u110B:"ls",\u11B3\u1102:"nn",\u11B3\u1105:"nn",\u11B3\u1106:"nm",\u11B3\u1112:"lsh",\u11B4:"t",\u11B4\u110B:"lt",\u11B4\u1102:"nn",\u11B4\u1105:"nn",\u11B4\u1106:"nm",\u11B4\u1112:"lth",\u11B5:"p",\u11B5\u110B:"lp",\u11B5\u1102:"mn",\u11B5\u1105:"mn",\u11B5\u1106:"mm",\u11B5\u1112:"lph",\u11B6:"l",\u11B6\u110B:"lh",\u11B6\u1102:"ll",\u11B6\u1105:"ll",\u11B6\u1106:"lm",\u11B6\u1112:"lh",\u11B7:"m",\u11B7\u1105:"mn",\u11B8:"p",\u11B8\u110B:"b",\u11B8\u1102:"mn",\u11B8\u1105:"mn",\u11B8\u1106:"mm",\u11B8\u1112:"ph",\u11B9:"p",\u11B9\u110B:"ps",\u11B9\u1102:"mn",\u11B9\u1105:"mn",\u11B9\u1106:"mm",\u11B9\u1112:"psh",\u11BA:"t",\u11BA\u110B:"sh",\u11BA\u1102:"nn",\u11BA\u1105:"nn",\u11BA\u1106:"nm",\u11BA\u1112:"sh",\u11BB:"t",\u11BB\u110B:"s",\u11BB\u1102:"nn",\u11BB\u1105:"nn",\u11BB\u1106:"nm",\u11BB\u1112:"th",\u11BC:"ng",\u11BD:"t",\u11BD\u110B:"j",\u11BD\u1102:"nn",\u11BD\u1105:"nn",\u11BD\u1106:"nm",\u11BD\u1112:"ch",\u11BE:"t",\u11BE\u110B:"ch",\u11BE\u1102:"nn",\u11BE\u1105:"nn",\u11BE\u1106:"nm",\u11BE\u1112:"ch",\u11BF:"k",\u11BF\u110B:"k",\u11BF\u1102:"ngn",\u11BF\u1105:"ngn",\u11BF\u1106:"ngm",\u11BF\u1112:"kh",\u11C0:"t",\u11C0\u110B:"t",\u11C0\u1102:"nn",\u11C0\u1105:"nn",\u11C0\u1106:"nm",\u11C0\u1112:"th",\u11C0\u110B\u1175:"ch",\u11C1:"p",\u11C1\u110B:"p",\u11C1\u1102:"mn",\u11C1\u1105:"mn",\u11C1\u1106:"mm",\u11C1\u1112:"ph",\u11C2:"t",\u11C2\u110B:"h",\u11C2\u1102:"nn",\u11C2\u1105:"nn",\u11C2\u1106:"mm",\u11C2\u1112:"t"}}}},hangulToLatin:function(){var t=function(w){return w.charCodeAt(0)>=4352&&w.charCodeAt(0)<=4370},r={};typeof arguments[0]=="object"?r=arguments[0]:(r.text=arguments[0],r.rule=arguments[1],r.hyphen=arguments[2]),r.hyphen==null&&(r.hyphen="");var n=this.rules.hangul.rr;if(r.rule!=null&&this.rules.hangul[r.rule]!=null)n=this.rules.hangul[r.rule];else if(r.rule!=null)throw"Invalid rule "+r.rule;for(var e="",a=null,i,s=!1,v=0;v<=r.text.length;v++){var o=r.text.charCodeAt(v)-44032;if(!isNaN(o)&&o>=0&&o<=11171?i=String.fromCharCode(Math.floor(o/588)+4352)+String.fromCharCode(Math.floor(o%588/28)+4449)+(o%28==0?"":String.fromCharCode(o%28+4519)):i=r.text.charAt(v),a!=null){var g="";s||(v>0&&!/\s/.test(r.text.charAt(v-2))&&n.cho2!=null&&n.cho2[a.charAt(0)]!=null?g+=n.cho2[a.charAt(0)]:n.cho[a.charAt(0)]!=null?g+=n.cho[a.charAt(0)]:g+=a.charAt(0)),s=!1,a.length>1&&(n.jung[a.charAt(1)]!=null?g+=n.jung[a.charAt(1)]:g+=a.charAt(1),a.length==2&&t(i.charAt(0))&&(g+=" ")),a.length>2&&(n.jong[a.charAt(2)+i.charAt(0)+i.charAt(1)]!=null?(g+=n.jong[a.charAt(2)+i.charAt(0)+i.charAt(1)],s=!0):n.jong[a.charAt(2)+i.charAt(0)]!=null?(g+=n.jong[a.charAt(2)+i.charAt(0)],s=!0):n.jong[a.charAt(2)]!=null?(g+=n.jong[a.charAt(2)],t(i.charAt(0))&&(g+=" ")):(g+=a.charAt(2),t(i.charAt(0))&&(g+=" "))),a.length>1&&(r.hyphen==""&&n.hyphen!=null?g=g.replace(" ",n.hyphen):(g=g.replace(" ",r.hyphen),r.hyphen!=""&&(g=g.replace("-",r.hyphen)))),e+=g}a=i}return e},toLatin:function(){return this.hangulToLatin.apply(this,arguments)},romanize:function(){return this.toLatin.apply(this,arguments)},toHiragana:function(t){throw"Not implemented"},toKatakana:function(t){throw"Not implemented"},toHangul:function(t){throw"Not implemented"}};typeof $<"u"&&($.exports=z);if(typeof process<"u"&&pt.main==$){for(P=z.toLatin,D={},N=2;N<process.argv.length;N++){switch(process.argv[N]){case"-r":case"--romanize":case"-l":case"--latin":P=z.toLatin;break;case"-h":case"--hangul":P=z.toHangul;break;case"-i":case"--hiragana":P=z.toHiragana;break;case"-k":case"--katakana":P=z.toKatakana;break}if(process.argv[N][0]=="-")switch(V=process.argv[N].split("="),V[0]){default:V[0].length>2&&(D[V[0].substr(2)]=V[1])}else D.text=process.argv[N]}(D.text==null||D["--help"]!=null)&&(console.log(`
+Usage:
+  aromanize [TARGET] [OPTIONS] <input>
+
+Example:
+  aromanize -r "\uC548\uB155\uD558\uC138\uC694?"
+
+TARGET:
+  -r, --romanize,   
+  -l, --latin       Converts to Latin script (Romaja).
+
+OPTIONS:
+      --rule=RULE   Use specified transliteration rule.
+      --help        Display this help message.
+      
+RULE:
+  rr                Revised Romanization Transcription (default)
+  rr-translit       Revised Romanization Transliteration
+  skats             SKATS Coding
+  ebi               Indonesian Transcription
+		`),process.exit(0)),console.log(D),console.log(P.call(z,D))}var P,D,V,N});var wt=C((nn,tt)=>{(function(){"use strict";var t="\0",r=0,n=0,e=-1,a=!0,i=!0,s=4,v=4,o=2,g=function(l){l==null&&(l=1024);var c=function(y,d,b){for(var x=d;x<b;x++)y[x]=-x+1;if(0<f.array[f.array.length-1]){for(var U=f.array.length-2;0<f.array[U];)U--;y[d]=-U}},m=function(y,d,b){for(var x=d;x<b;x++)y[x]=-x-1},p=function(y){var d=y*o,b=_(u.signed,u.bytes,d);c(b,u.array.length,d),b.set(u.array),u.array=null,u.array=b;var x=_(f.signed,f.bytes,d);m(x,f.array.length,d),x.set(f.array),f.array=null,f.array=x},h=n+1,u={signed:a,bytes:s,array:_(a,s,l)},f={signed:i,bytes:v,array:_(i,v,l)};return u.array[n]=1,f.array[n]=n,c(u.array,n+1,u.array.length),m(f.array,n+1,f.array.length),{getBaseBuffer:function(){return u.array},getCheckBuffer:function(){return f.array},loadBaseBuffer:function(y){return u.array=y,this},loadCheckBuffer:function(y){return f.array=y,this},size:function(){return Math.max(u.array.length,f.array.length)},getBase:function(y){return u.array.length-1<y?-y+1:u.array[y]},getCheck:function(y){return f.array.length-1<y?-y-1:f.array[y]},setBase:function(y,d){u.array.length-1<y&&p(y),u.array[y]=d},setCheck:function(y,d){f.array.length-1<y&&p(y),f.array[y]=d},setFirstUnusedNode:function(y){h=y},getFirstUnusedNode:function(){return h},shrink:function(){for(var y=this.size()-1;!(0<=f.array[y]);)y--;u.array=u.array.subarray(0,y+2),f.array=f.array.subarray(0,y+2)},calc:function(){for(var y=0,d=f.array.length,b=0;b<d;b++)f.array[b]<0&&y++;return{all:d,unused:y,efficiency:(d-y)/d}},dump:function(){var y="",d="",b;for(b=0;b<u.array.length;b++)y=y+" "+this.getBase(b);for(b=0;b<f.array.length;b++)d=d+" "+this.getCheck(b);return console.log("base:"+y),console.log("chck:"+d),"base:"+y+" chck:"+d}}};function w(l){this.bc=g(l),this.keys=[]}w.prototype.append=function(l,c){return this.keys.push({k:l,v:c}),this},w.prototype.build=function(l,c){if(l==null&&(l=this.keys),l==null)return new k(this.bc);c==null&&(c=!1);var m=l.map(function(p){return{k:A(p.k+t),v:p.v}});return c?this.keys=m:this.keys=m.sort(function(p,h){for(var u=p.k,f=h.k,y=Math.min(u.length,f.length),d=0;d<y;d++)if(u[d]!==f[d])return u[d]-f[d];return u.length-f.length}),m=null,this._build(n,0,0,this.keys.length),new k(this.bc)},w.prototype._build=function(l,c,m,p){var h=this.getChildrenInfo(c,m,p),u=this.findAllocatableBase(h);this.setBC(l,h,u);for(var f=0;f<h.length;f=f+3){var y=h[f];if(y!==r){var d=h[f+1],b=h[f+2],x=u+y;this._build(x,c+1,d,b)}}},w.prototype.getChildrenInfo=function(l,c,m){var p=this.keys[c].k[l],h=0,u=new Int32Array(m*3);u[h++]=p,u[h++]=c;for(var f=c,y=c;f<c+m;f++){var d=this.keys[f].k[l];p!==d&&(u[h++]=f-y,u[h++]=d,u[h++]=f,p=d,y=f)}return u[h++]=f-y,u=u.subarray(0,h),u},w.prototype.setBC=function(l,c,m){var p=this.bc;p.setBase(l,m);var h;for(h=0;h<c.length;h=h+3){var u=c[h],f=m+u,y=-p.getBase(f),d=-p.getCheck(f);f!==p.getFirstUnusedNode()?p.setCheck(y,-d):p.setFirstUnusedNode(d),p.setBase(d,-y);var b=l;if(p.setCheck(f,b),u===r){var x=c[h+1],U=this.keys[x].v;U==null&&(U=0);var hr=-U-1;p.setBase(f,hr)}}},w.prototype.findAllocatableBase=function(l){for(var c=this.bc,m,p=c.getFirstUnusedNode();;){if(m=p-l[0],m<0){p=-c.getCheck(p);continue}for(var h=!0,u=0;u<l.length;u=u+3){var f=l[u],y=m+f;if(!this.isUnusedNode(y)){p=-c.getCheck(p),h=!1;break}}if(h)return m}},w.prototype.isUnusedNode=function(l){var c=this.bc,m=c.getCheck(l);return l===n?!1:m<0};function k(l){this.bc=l,this.bc.shrink()}k.prototype.contain=function(l){var c=this.bc;l+=t;for(var m=A(l),p=n,h=e,u=0;u<m.length;u++){var f=m[u];if(h=this.traverse(p,f),h===e)return!1;if(c.getBase(h)<=0)return!0;p=h}return!1},k.prototype.lookup=function(l){l+=t;for(var c=A(l),m=n,p=e,h=0;h<c.length;h++){var u=c[h];if(p=this.traverse(m,u),p===e)return e;m=p}var f=this.bc.getBase(p);return f<=0?-f-1:e},k.prototype.commonPrefixSearch=function(l){for(var c=A(l),m=n,p=e,h=[],u=0;u<c.length;u++){var f=c[u];if(p=this.traverse(m,f),p!==e){m=p;var y=this.traverse(p,r);if(y!==e){var d=this.bc.getBase(y),b={};d<=0&&(b.v=-d-1),b.k=j(F(c,0,u+1)),h.push(b)}continue}else break}return h},k.prototype.traverse=function(l,c){var m=this.bc.getBase(l)+c;return this.bc.getCheck(m)===l?m:e},k.prototype.size=function(){return this.bc.size()},k.prototype.calc=function(){return this.bc.calc()},k.prototype.dump=function(){return this.bc.dump()};var _=function(l,c,m){if(l)switch(c){case 1:return new Int8Array(m);case 2:return new Int16Array(m);case 4:return new Int32Array(m);default:throw new RangeError("Invalid newArray parameter element_bytes:"+c)}else switch(c){case 1:return new Uint8Array(m);case 2:return new Uint16Array(m);case 4:return new Uint32Array(m);default:throw new RangeError("Invalid newArray parameter element_bytes:"+c)}},F=function(l,c,m){var p=new ArrayBuffer(m),h=new Uint8Array(p,0,m),u=l.subarray(c,m);return h.set(u),h},A=function(l){for(var c=new Uint8Array(new ArrayBuffer(l.length*4)),m=0,p=0;m<l.length;){var h,u=l.charCodeAt(m++);if(u>=55296&&u<=56319){var f=u,y=l.charCodeAt(m++);if(y>=56320&&y<=57343)h=(f-55296)*1024+65536+(y-56320);else return null}else h=u;h<128?c[p++]=h:h<2048?(c[p++]=h>>>6|192,c[p++]=h&63|128):h<65536?(c[p++]=h>>>12|224,c[p++]=h>>6&63|128,c[p++]=h&63|128):h<1<<21&&(c[p++]=h>>>18|240,c[p++]=h>>12&63|128,c[p++]=h>>6&63|128,c[p++]=h&63|128)}return c.subarray(0,p)},j=function(l){for(var c="",m,p,h,u,f,y,d,b=0;b<l.length;)p=l[b++],p<128?m=p:p>>5===6?(h=l[b++],m=(p&31)<<6|h&63):p>>4===14?(h=l[b++],u=l[b++],m=(p&15)<<12|(h&63)<<6|u&63):(h=l[b++],u=l[b++],f=l[b++],m=(p&7)<<18|(h&63)<<12|(u&63)<<6|f&63),m<65536?c+=String.fromCharCode(m):(m-=65536,y=55296|m>>10,d=56320|m&1023,c+=String.fromCharCode(y,d));return c},M={builder:function(l){return new w(l)},load:function(l,c){var m=g(0);return m.loadBaseBuffer(l),m.loadCheckBuffer(c),new k(m)}};typeof tt>"u"?window.doublearray=M:tt.exports=M})()});var W=C((en,dt)=>{"use strict";var mr=function(t){for(var r=new Uint8Array(t.length*4),n=0,e=0;n<t.length;){var a,i=t.charCodeAt(n++);if(i>=55296&&i<=56319){var s=i,v=t.charCodeAt(n++);if(v>=56320&&v<=57343)a=(s-55296)*1024+65536+(v-56320);else return null}else a=i;a<128?r[e++]=a:a<2048?(r[e++]=a>>>6|192,r[e++]=a&63|128):a<65536?(r[e++]=a>>>12|224,r[e++]=a>>6&63|128,r[e++]=a&63|128):a<2097152&&(r[e++]=a>>>18|240,r[e++]=a>>12&63|128,r[e++]=a>>6&63|128,r[e++]=a&63|128)}return r.subarray(0,e)},vr=function(t){for(var r="",n,e,a,i,s,v,o,g=0;g<t.length;)e=t[g++],e<128?n=e:e>>5===6?(a=t[g++],n=(e&31)<<6|a&63):e>>4===14?(a=t[g++],i=t[g++],n=(e&15)<<12|(a&63)<<6|i&63):(a=t[g++],i=t[g++],s=t[g++],n=(e&7)<<18|(a&63)<<12|(i&63)<<6|s&63),n<65536?r+=String.fromCharCode(n):(n-=65536,v=55296|n>>10,o=56320|n&1023,r+=String.fromCharCode(v,o));return r};function S(t){var r;if(t==null)r=1024*1024;else if(typeof t=="number")r=t;else if(t instanceof Uint8Array){this.buffer=t,this.position=0;return}else throw typeof t+" is invalid parameter type for ByteBuffer constructor";this.buffer=new Uint8Array(r),this.position=0}S.prototype.size=function(){return this.buffer.length};S.prototype.reallocate=function(){var t=new Uint8Array(this.buffer.length*2);t.set(this.buffer),this.buffer=t};S.prototype.shrink=function(){return this.buffer=this.buffer.subarray(0,this.position),this.buffer};S.prototype.put=function(t){this.buffer.length<this.position+1&&this.reallocate(),this.buffer[this.position++]=t};S.prototype.get=function(t){return t==null&&(t=this.position,this.position+=1),this.buffer.length<t+1?0:this.buffer[t]};S.prototype.putShort=function(t){if(65535<t)throw t+" is over short value";var r=255&t,n=(65280&t)>>8;this.put(r),this.put(n)};S.prototype.getShort=function(t){if(t==null&&(t=this.position,this.position+=2),this.buffer.length<t+2)return 0;var r=this.buffer[t],n=this.buffer[t+1],e=(n<<8)+r;return e&32768&&(e=-(e-1^65535)),e};S.prototype.putInt=function(t){if(4294967295<t)throw t+" is over integer value";var r=255&t,n=(65280&t)>>8,e=(16711680&t)>>16,a=(4278190080&t)>>24;this.put(r),this.put(n),this.put(e),this.put(a)};S.prototype.getInt=function(t){if(t==null&&(t=this.position,this.position+=4),this.buffer.length<t+4)return 0;var r=this.buffer[t],n=this.buffer[t+1],e=this.buffer[t+2],a=this.buffer[t+3];return(a<<24)+(e<<16)+(n<<8)+r};S.prototype.readInt=function(){var t=this.position;return this.position+=4,this.getInt(t)};S.prototype.putString=function(t){for(var r=mr(t),n=0;n<r.length;n++)this.put(r[n]);this.put(0)};S.prototype.getString=function(t){var r=[],n;for(t==null&&(t=this.position);!(this.buffer.length<t+1||(n=this.get(t++),n===0));)r.push(n);return this.position=t,vr(r)};dt.exports=S});var rt=C((an,bt)=>{"use strict";var H=W();function T(){this.dictionary=new H(10*1024*1024),this.target_map={},this.pos_buffer=new H(10*1024*1024)}T.prototype.buildDictionary=function(t){for(var r={},n=0;n<t.length;n++){var e=t[n];if(!(e.length<4)){var a=e[0],i=e[1],s=e[2],v=e[3],o=e.slice(4).join(",");(!isFinite(i)||!isFinite(s)||!isFinite(v))&&console.log(e);var g=this.put(i,s,v,a,o);r[g]=a}}return this.dictionary.shrink(),this.pos_buffer.shrink(),r};T.prototype.put=function(t,r,n,e,a){var i=this.dictionary.position,s=this.pos_buffer.position;return this.dictionary.putShort(t),this.dictionary.putShort(r),this.dictionary.putShort(n),this.dictionary.putInt(s),this.pos_buffer.putString(e+","+a),i};T.prototype.addMapping=function(t,r){var n=this.target_map[t];n==null&&(n=[]),n.push(r),this.target_map[t]=n};T.prototype.targetMapToBuffer=function(){var t=new H,r=Object.keys(this.target_map).length;t.putInt(r);for(var n in this.target_map){var e=this.target_map[n],a=e.length;t.putInt(parseInt(n)),t.putInt(a);for(var i=0;i<e.length;i++)t.putInt(e[i])}return t.shrink()};T.prototype.loadDictionary=function(t){return this.dictionary=new H(t),this};T.prototype.loadPosVector=function(t){return this.pos_buffer=new H(t),this};T.prototype.loadTargetMap=function(t){var r=new H(t);for(r.position=0,this.target_map={},r.readInt();!(r.buffer.length<r.position+1);)for(var n=r.readInt(),e=r.readInt(),a=0;a<e;a++){var i=r.readInt();this.addMapping(n,i)}return this};T.prototype.getFeatures=function(t){var r=parseInt(t);if(isNaN(r))return"";var n=this.dictionary.getInt(r+6);return this.pos_buffer.getString(n)};bt.exports=T});var _t=C((on,kt)=>{"use strict";function J(t,r){this.forward_dimension=t,this.backward_dimension=r,this.buffer=new Int16Array(t*r+2),this.buffer[0]=t,this.buffer[1]=r}J.prototype.put=function(t,r,n){var e=t*this.backward_dimension+r+2;if(this.buffer.length<e+1)throw"ConnectionCosts buffer overflow";this.buffer[e]=n};J.prototype.get=function(t,r){var n=t*this.backward_dimension+r+2;if(this.buffer.length<n+1)throw"ConnectionCosts buffer overflow";return this.buffer[n]};J.prototype.loadConnectionCosts=function(t){this.forward_dimension=t[0],this.backward_dimension=t[1],this.buffer=t};kt.exports=J});var nt=C((un,At)=>{"use strict";function wr(t,r,n,e,a){this.class_id=t,this.class_name=r,this.is_always_invoke=n,this.is_grouping=e,this.max_length=a}At.exports=wr});var Ft=C((sn,Ct)=>{"use strict";var xt=W(),dr=nt();function E(){this.map=[],this.lookup_table={}}E.load=function(t){for(var r=new E,n=[],e=new xt(t);e.position+1<e.size();){var a=n.length,i=e.get(),s=e.get(),v=e.getInt(),o=e.getString();n.push(new dr(a,o,i,s,v))}return r.init(n),r};E.prototype.init=function(t){if(t!=null)for(var r=0;r<t.length;r++){var n=t[r];this.map[r]=n,this.lookup_table[n.class_name]=r}};E.prototype.getCharacterClass=function(t){return this.map[t]};E.prototype.lookup=function(t){var r=this.lookup_table[t];return r??null};E.prototype.toBuffer=function(){for(var t=new xt,r=0;r<this.map.length;r++){var n=this.map[r];t.put(n.is_always_invoke),t.put(n.is_grouping),t.putInt(n.max_length),t.putString(n.class_name)}return t.shrink(),t.buffer};Ct.exports=E});var et=C((hn,St)=>{"use strict";function R(t){this.str=t,this.index_mapping=[];for(var r=0;r<t.length;r++){var n=t.charAt(r);this.index_mapping.push(r),R.isSurrogatePair(n)&&r++}this.length=this.index_mapping.length}R.prototype.slice=function(t){if(this.index_mapping.length<=t)return"";var r=this.index_mapping[t];return this.str.slice(r)};R.prototype.charAt=function(t){if(this.str.length<=t)return"";var r=this.index_mapping[t],n=this.index_mapping[t+1];return n==null?this.str.slice(r):this.str.slice(r,n)};R.prototype.charCodeAt=function(t){if(this.index_mapping.length<=t)return NaN;var r=this.index_mapping[t],n=this.str.charCodeAt(r),e;return n>=55296&&n<=56319&&r<this.str.length&&(e=this.str.charCodeAt(r+1),e>=56320&&e<=57343)?(n-55296)*1024+e-56320+65536:n};R.prototype.toString=function(){return this.str};R.isSurrogatePair=function(t){var r=t.charCodeAt(0);return r>=55296&&r<=56319};St.exports=R});var Tt=C((fn,jt)=>{"use strict";var br=Ft(),kr=nt(),_r=et(),at="DEFAULT";function B(){this.character_category_map=new Uint8Array(65536),this.compatible_category_map=new Uint32Array(65536),this.invoke_definition_map=null}B.load=function(t,r,n){var e=new B;return e.character_category_map=t,e.compatible_category_map=r,e.invoke_definition_map=br.load(n),e};B.parseCharCategory=function(t,r){var n=r[1],e=parseInt(r[2]),a=parseInt(r[3]),i=parseInt(r[4]);if(!isFinite(e)||e!==0&&e!==1)return console.log("char.def parse error. INVOKE is 0 or 1 in:"+e),null;if(!isFinite(a)||a!==0&&a!==1)return console.log("char.def parse error. GROUP is 0 or 1 in:"+a),null;if(!isFinite(i)||i<0)return console.log("char.def parse error. LENGTH is 1 to n:"+i),null;var s=e===1,v=a===1;return new kr(t,n,s,v,i)};B.parseCategoryMapping=function(t){var r=parseInt(t[1]),n=t[2],e=3<t.length?t.slice(3):[];return(!isFinite(r)||r<0||r>65535)&&console.log("char.def parse error. CODE is invalid:"+r),{start:r,default:n,compatible:e}};B.parseRangeCategoryMapping=function(t){var r=parseInt(t[1]),n=parseInt(t[2]),e=t[3],a=4<t.length?t.slice(4):[];return(!isFinite(r)||r<0||r>65535)&&console.log("char.def parse error. CODE is invalid:"+r),(!isFinite(n)||n<0||n>65535)&&console.log("char.def parse error. CODE is invalid:"+n),{start:r,end:n,default:e,compatible:a}};B.prototype.initCategoryMappings=function(t){var r;if(t!=null)for(var n=0;n<t.length;n++){var e=t[n],a=e.end||e.start;for(r=e.start;r<=a;r++){this.character_category_map[r]=this.invoke_definition_map.lookup(e.default);for(var i=0;i<e.compatible.length;i++){var s=this.compatible_category_map[r],v=e.compatible[i];if(v!=null){var o=this.invoke_definition_map.lookup(v);if(o!=null){var g=1<<o;s=s|g,this.compatible_category_map[r]=s}}}}}var w=this.invoke_definition_map.lookup(at);if(w!=null)for(r=0;r<this.character_category_map.length;r++)this.character_category_map[r]===0&&(this.character_category_map[r]=1<<w)};B.prototype.lookupCompatibleCategory=function(t){var r=[],n=t.charCodeAt(0),e;if(n<this.compatible_category_map.length&&(e=this.compatible_category_map[n]),e==null||e===0)return r;for(var a=0;a<32;a++)if(e<<31-a>>>31===1){var i=this.invoke_definition_map.getCharacterClass(a);if(i==null)continue;r.push(i)}return r};B.prototype.lookup=function(t){var r,n=t.charCodeAt(0);return _r.isSurrogatePair(t)?r=this.invoke_definition_map.lookup(at):n<this.character_category_map.length&&(r=this.character_category_map[n]),r==null&&(r=this.invoke_definition_map.lookup(at)),this.invoke_definition_map.getCharacterClass(r)};jt.exports=B});var Ut=C((ln,It)=>{"use strict";var Ar=rt(),xr=Tt(),Bt=W();function K(){this.dictionary=new Bt(10*1024*1024),this.target_map={},this.pos_buffer=new Bt(10*1024*1024),this.character_definition=null}K.prototype=Object.create(Ar.prototype);K.prototype.characterDefinition=function(t){return this.character_definition=t,this};K.prototype.lookup=function(t){return this.character_definition.lookup(t)};K.prototype.lookupCompatibleCategory=function(t){return this.character_definition.lookupCompatibleCategory(t)};K.prototype.loadUnknownDictionaries=function(t,r,n,e,a,i){this.loadDictionary(t),this.loadPosVector(r),this.loadTargetMap(n),this.character_definition=xr.load(e,a,i)};It.exports=K});var zt=C((cn,Nt)=>{"use strict";var Dt=wt(),Cr=rt(),Fr=_t(),Sr=Ut();function q(t,r,n,e){t!=null?this.trie=t:this.trie=Dt.builder(0).build([{k:"",v:1}]),r!=null?this.token_info_dictionary=r:this.token_info_dictionary=new Cr,n!=null?this.connection_costs=n:this.connection_costs=new Fr(0,0),e!=null?this.unknown_dictionary=e:this.unknown_dictionary=new Sr}q.prototype.loadTrie=function(t,r){return this.trie=Dt.load(t,r),this};q.prototype.loadTokenInfoDictionaries=function(t,r,n){return this.token_info_dictionary.loadDictionary(t),this.token_info_dictionary.loadPosVector(r),this.token_info_dictionary.loadTargetMap(n),this};q.prototype.loadConnectionCosts=function(t){return this.connection_costs.loadConnectionCosts(t),this};q.prototype.loadUnknownDictionaries=function(t,r,n,e,a,i){return this.unknown_dictionary.loadUnknownDictionaries(t,r,n,e,a,i),this};Nt.exports=q});var it=C((pn,Et)=>{"use strict";function jr(t,r,n,e,a,i,s,v){this.name=t,this.cost=r,this.start_pos=n,this.length=e,this.left_id=i,this.right_id=s,this.prev=null,this.surface_form=v,a==="BOS"?this.shortest_cost=0:this.shortest_cost=Number.MAX_VALUE,this.type=a}Et.exports=jr});var Pt=C((yn,Ot)=>{"use strict";var Rt=it();function ot(){this.nodes_end_at=[],this.nodes_end_at[0]=[new Rt(-1,0,0,0,"BOS",0,0,"")],this.eos_pos=1}ot.prototype.append=function(t){var r=t.start_pos+t.length-1;this.eos_pos<r&&(this.eos_pos=r);var n=this.nodes_end_at[r];n==null&&(n=[]),n.push(t),this.nodes_end_at[r]=n};ot.prototype.appendEos=function(){var t=this.nodes_end_at.length;this.eos_pos++,this.nodes_end_at[t]=[new Rt(-1,0,this.eos_pos,0,"EOS",0,0,"")]};Ot.exports=ot});var Mt=C((gn,Lt)=>{"use strict";var Ht=it(),Tr=Pt(),ut=et();function Kt(t){this.trie=t.trie,this.token_info_dictionary=t.token_info_dictionary,this.unknown_dictionary=t.unknown_dictionary}Kt.prototype.build=function(t){for(var r=new Tr,n=new ut(t),e,a,i,s,v,o=0;o<n.length;o++){for(var g=n.slice(o),w=this.trie.commonPrefixSearch(g),k=0;k<w.length;k++){a=w[k].v,e=w[k].k;for(var _=this.token_info_dictionary.target_map[a],F=0;F<_.length;F++){var A=parseInt(_[F]);i=this.token_info_dictionary.dictionary.getShort(A),s=this.token_info_dictionary.dictionary.getShort(A+2),v=this.token_info_dictionary.dictionary.getShort(A+4),r.append(new Ht(A,v,o+1,e.length,"KNOWN",i,s,e))}}var j=new ut(g),M=new ut(j.charAt(0)),l=this.unknown_dictionary.lookup(M.toString());if(w==null||w.length===0||l.is_always_invoke===1){if(e=M,l.is_grouping===1&&1<j.length)for(var c=1;c<j.length;c++){var m=j.charAt(c),p=this.unknown_dictionary.lookup(m);if(l.class_name!==p.class_name)break;e+=m}for(var h=this.unknown_dictionary.target_map[l.class_id],u=0;u<h.length;u++){var f=parseInt(h[u]);i=this.unknown_dictionary.dictionary.getShort(f),s=this.unknown_dictionary.dictionary.getShort(f+2),v=this.unknown_dictionary.dictionary.getShort(f+4),r.append(new Ht(f,v,o+1,e.length,"UNKNOWN",i,s,e.toString()))}}}return r.appendEos(),r};Lt.exports=Kt});var qt=C((mn,Vt)=>{"use strict";function X(t){this.connection_costs=t}X.prototype.search=function(t){return t=this.forward(t),this.backward(t)};X.prototype.forward=function(t){var r,n,e;for(r=1;r<=t.eos_pos;r++){var a=t.nodes_end_at[r];if(a!=null)for(n=0;n<a.length;n++){var i=a[n],s=Number.MAX_VALUE,v,o=t.nodes_end_at[i.start_pos-1];if(o!=null){for(e=0;e<o.length;e++){var g=o[e],w;i.left_id==null||g.right_id==null?(console.log("Left or right is null"),w=0):w=this.connection_costs.get(g.right_id,i.left_id);var k=g.shortest_cost+w+i.cost;k<s&&(v=g,s=k)}i.prev=v,i.shortest_cost=s}}}return t};X.prototype.backward=function(t){var r=[],n=t.nodes_end_at[t.nodes_end_at.length-1][0],e=n.prev;if(e==null)return[];for(;e.type!=="BOS";){if(r.push(e),e.prev==null)return[];e=e.prev}return r.reverse()};Vt.exports=X});var $t=C((vn,Gt)=>{"use strict";function st(){}st.prototype.formatEntry=function(t,r,n,e){var a={};return a.word_id=t,a.word_type=n,a.word_position=r,a.surface_form=e[0],a.pos=e[1],a.pos_detail_1=e[2],a.pos_detail_2=e[3],a.pos_detail_3=e[4],a.conjugated_type=e[5],a.conjugated_form=e[6],a.basic_form=e[7],a.reading=e[8],a.pronunciation=e[9],a};st.prototype.formatUnknownEntry=function(t,r,n,e,a){var i={};return i.word_id=t,i.word_type=n,i.word_position=r,i.surface_form=a,i.pos=e[1],i.pos_detail_1=e[2],i.pos_detail_2=e[3],i.pos_detail_3=e[4],i.conjugated_type=e[5],i.conjugated_form=e[6],i.basic_form=e[7],i};Gt.exports=st});var Jt=C((wn,Wt)=>{"use strict";var Br=Mt(),Ir=qt(),Ur=$t(),Dr=/、|。/;function L(t){this.token_info_dictionary=t.token_info_dictionary,this.unknown_dictionary=t.unknown_dictionary,this.viterbi_builder=new Br(t),this.viterbi_searcher=new Ir(t.connection_costs),this.formatter=new Ur}L.splitByPunctuation=function(t){for(var r=[],n=t;n!=="";){var e=n.search(Dr);if(e<0){r.push(n);break}r.push(n.substring(0,e+1)),n=n.substring(e+1)}return r};L.prototype.tokenize=function(t){for(var r=L.splitByPunctuation(t),n=[],e=0;e<r.length;e++){var a=r[e];this.tokenizeForSentence(a,n)}return n};L.prototype.tokenizeForSentence=function(t,r){r==null&&(r=[]);var n=this.getLattice(t),e=this.viterbi_searcher.search(n),a=0;r.length>0&&(a=r[r.length-1].word_position);for(var i=0;i<e.length;i++){var s=e[i],v,o,g;s.type==="KNOWN"?(g=this.token_info_dictionary.getFeatures(s.name),g==null?o=[]:o=g.split(","),v=this.formatter.formatEntry(s.name,a+s.start_pos,s.type,o)):s.type==="UNKNOWN"?(g=this.unknown_dictionary.getFeatures(s.name),g==null?o=[]:o=g.split(","),v=this.formatter.formatUnknownEntry(s.name,a+s.start_pos,s.type,o,s.surface_form)):v=this.formatter.formatEntry(s.name,a+s.start_pos,s.type,[]),r.push(v)}return r};L.prototype.getLattice=function(t){return this.viterbi_builder.build(t)};Wt.exports=L});var I,Yt,Nr,Zt,zr,Er,Rr,Or,Xt,Pr,Qt,tr,rr=yt(()=>{I={NIPPON:"nippon",PASSPORT:"passport",HEPBURN:"hepburn"},Yt=function(t){return t=t[0],t>="\u3040"&&t<="\u309F"},Nr=function(t){return t=t[0],t>="\u30A0"&&t<="\u30FF"},Zt=function(t){return Yt(t)||Nr(t)},zr=function(t){return t=t[0],t>="\u4E00"&&t<="\u9FCF"||t>="\uF900"&&t<="\uFAFF"||t>="\u3400"&&t<="\u4DBF"},Er=function(t){return Zt(t)||zr(t)},Rr=function(t){for(let r=0;r<t.length;r++)if(Yt(t[r]))return!0;return!1},Or=function(t){for(let r=0;r<t.length;r++)if(Er(t[r]))return!0;return!1},Xt=function(t){return[...t].map(r=>r>"\u3040"&&r<"\u3097"?String.fromCharCode(r.charCodeAt(0)+96):r).join("")},Pr=function(t,r){r=r||I.HEPBURN;let n={nippon:{"\uFF11":"1","\uFF12":"2","\uFF13":"3","\uFF14":"4","\uFF15":"5","\uFF16":"6","\uFF17":"7","\uFF18":"8","\uFF19":"9","\uFF10":"0","\uFF01":"!","\u201C":'"',"\u201D":'"',"\uFF03":"#","\uFF04":"$","\uFF05":"%","\uFF06":"&","\u2019":"'","\uFF08":"(","\uFF09":")","\uFF1D":"=","\uFF5E":"~","\uFF5C":"|","\uFF20":"@","\u2018":"`","\uFF0B":"+","\uFF0A":"*","\uFF1B":";","\uFF1A":":","\uFF1C":"<","\uFF1E":">","\u3001":",","\u3002":".","\uFF0F":"/","\uFF1F":"?","\uFF3F":"_","\u30FB":"\uFF65","\u300C":'"',"\u300D":'"',"\uFF5B":"{","\uFF5D":"}","\uFFE5":"\\","\uFF3E":"^",\u3042:"a",\u3044:"i",\u3046:"u",\u3048:"e",\u304A:"o",\u30A2:"a",\u30A4:"i",\u30A6:"u",\u30A8:"e",\u30AA:"o",\u304B:"ka",\u304D:"ki",\u304F:"ku",\u3051:"ke",\u3053:"ko",\u30AB:"ka",\u30AD:"ki",\u30AF:"ku",\u30B1:"ke",\u30B3:"ko",\u3055:"sa",\u3057:"si",\u3059:"su",\u305B:"se",\u305D:"so",\u30B5:"sa",\u30B7:"si",\u30B9:"su",\u30BB:"se",\u30BD:"so",\u305F:"ta",\u3061:"ti",\u3064:"tu",\u3066:"te",\u3068:"to",\u30BF:"ta",\u30C1:"ti",\u30C4:"tu",\u30C6:"te",\u30C8:"to",\u306A:"na",\u306B:"ni",\u306C:"nu",\u306D:"ne",\u306E:"no",\u30CA:"na",\u30CB:"ni",\u30CC:"nu",\u30CD:"ne",\u30CE:"no",\u306F:"ha",\u3072:"hi",\u3075:"hu",\u3078:"he",\u307B:"ho",\u30CF:"ha",\u30D2:"hi",\u30D5:"hu",\u30D8:"he",\u30DB:"ho",\u307E:"ma",\u307F:"mi",\u3080:"mu",\u3081:"me",\u3082:"mo",\u30DE:"ma",\u30DF:"mi",\u30E0:"mu",\u30E1:"me",\u30E2:"mo",\u3084:"ya",\u3086:"yu",\u3088:"yo",\u30E4:"ya",\u30E6:"yu",\u30E8:"yo",\u3089:"ra",\u308A:"ri",\u308B:"ru",\u308C:"re",\u308D:"ro",\u30E9:"ra",\u30EA:"ri",\u30EB:"ru",\u30EC:"re",\u30ED:"ro",\u308F:"wa",\u3090:"wi",\u3091:"we",\u3092:"wo",\u30EF:"wa",\u30F0:"wi",\u30F1:"we",\u30F2:"wo",\u304C:"ga",\u304E:"gi",\u3050:"gu",\u3052:"ge",\u3054:"go",\u30AC:"ga",\u30AE:"gi",\u30B0:"gu",\u30B2:"ge",\u30B4:"go",\u3056:"za",\u3058:"zi",\u305A:"zu",\u305C:"ze",\u305E:"zo",\u30B6:"za",\u30B8:"zi",\u30BA:"zu",\u30BC:"ze",\u30BE:"zo",\u3060:"da",\u3062:"di",\u3065:"du",\u3067:"de",\u3069:"do",\u30C0:"da",\u30C2:"di",\u30C5:"du",\u30C7:"de",\u30C9:"do",\u3070:"ba",\u3073:"bi",\u3076:"bu",\u3079:"be",\u307C:"bo",\u30D0:"ba",\u30D3:"bi",\u30D6:"bu",\u30D9:"be",\u30DC:"bo",\u3071:"pa",\u3074:"pi",\u3077:"pu",\u307A:"pe",\u307D:"po",\u30D1:"pa",\u30D4:"pi",\u30D7:"pu",\u30DA:"pe",\u30DD:"po",\u304D\u3083:"kya",\u304D\u3085:"kyu",\u304D\u3087:"kyo",\u3057\u3083:"sya",\u3057\u3085:"syu",\u3057\u3087:"syo",\u3061\u3083:"tya",\u3061\u3085:"tyu",\u3061\u3087:"tyo",\u306B\u3083:"nya",\u306B\u3085:"nyu",\u306B\u3087:"nyo",\u3072\u3083:"hya",\u3072\u3085:"hyu",\u3072\u3087:"hyo",\u307F\u3083:"mya",\u307F\u3085:"myu",\u307F\u3087:"myo",\u308A\u3083:"rya",\u308A\u3085:"ryu",\u308A\u3087:"ryo",\u30AD\u30E3:"kya",\u30AD\u30E5:"kyu",\u30AD\u30E7:"kyo",\u30B7\u30E3:"sya",\u30B7\u30E5:"syu",\u30B7\u30E7:"syo",\u30C1\u30E3:"tya",\u30C1\u30E5:"tyu",\u30C1\u30E7:"tyo",\u30CB\u30E3:"nya",\u30CB\u30E5:"nyu",\u30CB\u30E7:"nyo",\u30D2\u30E3:"hya",\u30D2\u30E5:"hyu",\u30D2\u30E7:"hyo",\u30DF\u30E3:"mya",\u30DF\u30E5:"myu",\u30DF\u30E7:"myo",\u30EA\u30E3:"rya",\u30EA\u30E5:"ryu",\u30EA\u30E7:"ryo",\u304E\u3083:"gya",\u304E\u3085:"gyu",\u304E\u3087:"gyo",\u3058\u3083:"zya",\u3058\u3085:"zyu",\u3058\u3087:"zyo",\u3062\u3083:"dya",\u3062\u3085:"dyu",\u3062\u3087:"dyo",\u3073\u3083:"bya",\u3073\u3085:"byu",\u3073\u3087:"byo",\u3074\u3083:"pya",\u3074\u3085:"pyu",\u3074\u3087:"pyo",\u304F\u308E:"kwa",\u3050\u308E:"gwa",\u30AE\u30E3:"gya",\u30AE\u30E5:"gyu",\u30AE\u30E7:"gyo",\u30B8\u30E3:"zya",\u30B8\u30E5:"zyu",\u30B8\u30E7:"zyo",\u30C2\u30E3:"dya",\u30C2\u30E5:"dyu",\u30C2\u30E7:"dyo",\u30D3\u30E3:"bya",\u30D3\u30E5:"byu",\u30D3\u30E7:"byo",\u30D4\u30E3:"pya",\u30D4\u30E5:"pyu",\u30D4\u30E7:"pyo",\u30AF\u30EE:"kwa",\u30B0\u30EE:"gwa",\u3041:"a",\u3043:"i",\u3045:"u",\u3047:"e",\u3049:"o",\u3083:"ya",\u3085:"yu",\u3087:"yo",\u308E:"wa",\u30A1:"a",\u30A3:"i",\u30A5:"u",\u30A7:"e",\u30A9:"o",\u30E3:"ya",\u30E5:"yu",\u30E7:"yo",\u30EE:"wa",\u30F5:"ka",\u30F6:"ke",\u3093:"n",\u30F3:"n","\u3000":" ",\u3044\u3047:"ye",\u304D\u3047:"kye",\u304F\u3043:"kwi",\u304F\u3047:"kwe",\u304F\u3049:"kwo",\u3050\u3043:"gwi",\u3050\u3047:"gwe",\u3050\u3049:"gwo",\u30A4\u30A7:"ye",\u30AD\u30A7:"kya",\u30AF\u30A3:"kwi",\u30AF\u30A7:"kwe",\u30AF\u30A9:"kwo",\u30B0\u30A3:"gwi",\u30B0\u30A7:"gwe",\u30B0\u30A9:"gwo",\u3057\u3047:"sye",\u3058\u3047:"zye",\u3059\u3043:"swi",\u305A\u3043:"zwi",\u3061\u3047:"tye",\u3064\u3041:"twa",\u3064\u3043:"twi",\u3064\u3047:"twe",\u3064\u3049:"two",\u306B\u3047:"nye",\u3072\u3047:"hye",\u3075\u3041:"hwa",\u3075\u3043:"hwi",\u3075\u3047:"hwe",\u3075\u3049:"hwo",\u3075\u3085:"hwyu",\u3075\u3087:"hwyo",\u30B7\u30A7:"sye",\u30B8\u30A7:"zye",\u30B9\u30A3:"swi",\u30BA\u30A3:"zwi",\u30C1\u30A7:"tye",\u30C4\u30A1:"twa",\u30C4\u30A3:"twi",\u30C4\u30A7:"twe",\u30C4\u30A9:"two",\u30CB\u30A7:"nye",\u30D2\u30A7:"hye",\u30D5\u30A1:"hwa",\u30D5\u30A3:"hwi",\u30D5\u30A7:"hwe",\u30D5\u30A9:"hwo",\u30D5\u30E5:"hwyu",\u30D5\u30E7:"hwyo"},passport:{"\uFF11":"1","\uFF12":"2","\uFF13":"3","\uFF14":"4","\uFF15":"5","\uFF16":"6","\uFF17":"7","\uFF18":"8","\uFF19":"9","\uFF10":"0","\uFF01":"!","\u201C":'"',"\u201D":'"',"\uFF03":"#","\uFF04":"$","\uFF05":"%","\uFF06":"&","\u2019":"'","\uFF08":"(","\uFF09":")","\uFF1D":"=","\uFF5E":"~","\uFF5C":"|","\uFF20":"@","\u2018":"`","\uFF0B":"+","\uFF0A":"*","\uFF1B":";","\uFF1A":":","\uFF1C":"<","\uFF1E":">","\u3001":",","\u3002":".","\uFF0F":"/","\uFF1F":"?","\uFF3F":"_","\u30FB":"\uFF65","\u300C":'"',"\u300D":'"',"\uFF5B":"{","\uFF5D":"}","\uFFE5":"\\","\uFF3E":"^",\u3042:"a",\u3044:"i",\u3046:"u",\u3048:"e",\u304A:"o",\u30A2:"a",\u30A4:"i",\u30A6:"u",\u30A8:"e",\u30AA:"o",\u304B:"ka",\u304D:"ki",\u304F:"ku",\u3051:"ke",\u3053:"ko",\u30AB:"ka",\u30AD:"ki",\u30AF:"ku",\u30B1:"ke",\u30B3:"ko",\u3055:"sa",\u3057:"shi",\u3059:"su",\u305B:"se",\u305D:"so",\u30B5:"sa",\u30B7:"shi",\u30B9:"su",\u30BB:"se",\u30BD:"so",\u305F:"ta",\u3061:"chi",\u3064:"tsu",\u3066:"te",\u3068:"to",\u30BF:"ta",\u30C1:"chi",\u30C4:"tsu",\u30C6:"te",\u30C8:"to",\u306A:"na",\u306B:"ni",\u306C:"nu",\u306D:"ne",\u306E:"no",\u30CA:"na",\u30CB:"ni",\u30CC:"nu",\u30CD:"ne",\u30CE:"no",\u306F:"ha",\u3072:"hi",\u3075:"fu",\u3078:"he",\u307B:"ho",\u30CF:"ha",\u30D2:"hi",\u30D5:"fu",\u30D8:"he",\u30DB:"ho",\u307E:"ma",\u307F:"mi",\u3080:"mu",\u3081:"me",\u3082:"mo",\u30DE:"ma",\u30DF:"mi",\u30E0:"mu",\u30E1:"me",\u30E2:"mo",\u3084:"ya",\u3086:"yu",\u3088:"yo",\u30E4:"ya",\u30E6:"yu",\u30E8:"yo",\u3089:"ra",\u308A:"ri",\u308B:"ru",\u308C:"re",\u308D:"ro",\u30E9:"ra",\u30EA:"ri",\u30EB:"ru",\u30EC:"re",\u30ED:"ro",\u308F:"wa",\u3090:"i",\u3091:"e",\u3092:"o",\u30EF:"wa",\u30F0:"i",\u30F1:"e",\u30F2:"o",\u304C:"ga",\u304E:"gi",\u3050:"gu",\u3052:"ge",\u3054:"go",\u30AC:"ga",\u30AE:"gi",\u30B0:"gu",\u30B2:"ge",\u30B4:"go",\u3056:"za",\u3058:"ji",\u305A:"zu",\u305C:"ze",\u305E:"zo",\u30B6:"za",\u30B8:"ji",\u30BA:"zu",\u30BC:"ze",\u30BE:"zo",\u3060:"da",\u3062:"ji",\u3065:"zu",\u3067:"de",\u3069:"do",\u30C0:"da",\u30C2:"ji",\u30C5:"zu",\u30C7:"de",\u30C9:"do",\u3070:"ba",\u3073:"bi",\u3076:"bu",\u3079:"be",\u307C:"bo",\u30D0:"ba",\u30D3:"bi",\u30D6:"bu",\u30D9:"be",\u30DC:"bo",\u3071:"pa",\u3074:"pi",\u3077:"pu",\u307A:"pe",\u307D:"po",\u30D1:"pa",\u30D4:"pi",\u30D7:"pu",\u30DA:"pe",\u30DD:"po",\u304D\u3083:"kya",\u304D\u3085:"kyu",\u304D\u3087:"kyo",\u3057\u3083:"sha",\u3057\u3085:"shu",\u3057\u3087:"sho",\u3061\u3083:"cha",\u3061\u3085:"chu",\u3061\u3087:"cho",\u306B\u3083:"nya",\u306B\u3085:"nyu",\u306B\u3087:"nyo",\u3072\u3083:"hya",\u3072\u3085:"hyu",\u3072\u3087:"hyo",\u307F\u3083:"mya",\u307F\u3085:"myu",\u307F\u3087:"myo",\u308A\u3083:"rya",\u308A\u3085:"ryu",\u308A\u3087:"ryo",\u30AD\u30E3:"kya",\u30AD\u30E5:"kyu",\u30AD\u30E7:"kyo",\u30B7\u30E3:"sha",\u30B7\u30E5:"shu",\u30B7\u30E7:"sho",\u30C1\u30E3:"cha",\u30C1\u30E5:"chu",\u30C1\u30E7:"cho",\u30CB\u30E3:"nya",\u30CB\u30E5:"nyu",\u30CB\u30E7:"nyo",\u30D2\u30E3:"hya",\u30D2\u30E5:"hyu",\u30D2\u30E7:"hyo",\u30DF\u30E3:"mya",\u30DF\u30E5:"myu",\u30DF\u30E7:"myo",\u30EA\u30E3:"rya",\u30EA\u30E5:"ryu",\u30EA\u30E7:"ryo",\u304E\u3083:"gya",\u304E\u3085:"gyu",\u304E\u3087:"gyo",\u3058\u3083:"ja",\u3058\u3085:"ju",\u3058\u3087:"jo",\u3062\u3083:"ja",\u3062\u3085:"ju",\u3062\u3087:"jo",\u3073\u3083:"bya",\u3073\u3085:"byu",\u3073\u3087:"byo",\u3074\u3083:"pya",\u3074\u3085:"pyu",\u3074\u3087:"pyo",\u30AE\u30E3:"gya",\u30AE\u30E5:"gyu",\u30AE\u30E7:"gyo",\u30B8\u30E3:"ja",\u30B8\u30E5:"ju",\u30B8\u30E7:"jo",\u30C2\u30E3:"ja",\u30C2\u30E5:"ju",\u30C2\u30E7:"jo",\u30D3\u30E3:"bya",\u30D3\u30E5:"byu",\u30D3\u30E7:"byo",\u30D4\u30E3:"pya",\u30D4\u30E5:"pyu",\u30D4\u30E7:"pyo",\u3041:"a",\u3043:"i",\u3045:"u",\u3047:"e",\u3049:"o",\u3083:"ya",\u3085:"yu",\u3087:"yo",\u308E:"wa",\u30A1:"a",\u30A3:"i",\u30A5:"u",\u30A7:"e",\u30A9:"o",\u30E3:"ya",\u30E5:"yu",\u30E7:"yo",\u30EE:"wa",\u30F5:"ka",\u30F6:"ke",\u3093:"n",\u30F3:"n","\u3000":" ",\u30F4:"b"},hepburn:{"\uFF11":"1","\uFF12":"2","\uFF13":"3","\uFF14":"4","\uFF15":"5","\uFF16":"6","\uFF17":"7","\uFF18":"8","\uFF19":"9","\uFF10":"0","\uFF01":"!","\u201C":'"',"\u201D":'"',"\uFF03":"#","\uFF04":"$","\uFF05":"%","\uFF06":"&","\u2019":"'","\uFF08":"(","\uFF09":")","\uFF1D":"=","\uFF5E":"~","\uFF5C":"|","\uFF20":"@","\u2018":"`","\uFF0B":"+","\uFF0A":"*","\uFF1B":";","\uFF1A":":","\uFF1C":"<","\uFF1E":">","\u3001":",","\u3002":".","\uFF0F":"/","\uFF1F":"?","\uFF3F":"_","\u30FB":"\uFF65","\u300C":'"',"\u300D":'"',"\uFF5B":"{","\uFF5D":"}","\uFFE5":"\\","\uFF3E":"^",\u3042:"a",\u3044:"i",\u3046:"u",\u3048:"e",\u304A:"o",\u30A2:"a",\u30A4:"i",\u30A6:"u",\u30A8:"e",\u30AA:"o",\u304B:"ka",\u304D:"ki",\u304F:"ku",\u3051:"ke",\u3053:"ko",\u30AB:"ka",\u30AD:"ki",\u30AF:"ku",\u30B1:"ke",\u30B3:"ko",\u3055:"sa",\u3057:"shi",\u3059:"su",\u305B:"se",\u305D:"so",\u30B5:"sa",\u30B7:"shi",\u30B9:"su",\u30BB:"se",\u30BD:"so",\u305F:"ta",\u3061:"chi",\u3064:"tsu",\u3066:"te",\u3068:"to",\u30BF:"ta",\u30C1:"chi",\u30C4:"tsu",\u30C6:"te",\u30C8:"to",\u306A:"na",\u306B:"ni",\u306C:"nu",\u306D:"ne",\u306E:"no",\u30CA:"na",\u30CB:"ni",\u30CC:"nu",\u30CD:"ne",\u30CE:"no",\u306F:"ha",\u3072:"hi",\u3075:"fu",\u3078:"he",\u307B:"ho",\u30CF:"ha",\u30D2:"hi",\u30D5:"fu",\u30D8:"he",\u30DB:"ho",\u307E:"ma",\u307F:"mi",\u3080:"mu",\u3081:"me",\u3082:"mo",\u30DE:"ma",\u30DF:"mi",\u30E0:"mu",\u30E1:"me",\u30E2:"mo",\u3084:"ya",\u3086:"yu",\u3088:"yo",\u30E4:"ya",\u30E6:"yu",\u30E8:"yo",\u3089:"ra",\u308A:"ri",\u308B:"ru",\u308C:"re",\u308D:"ro",\u30E9:"ra",\u30EA:"ri",\u30EB:"ru",\u30EC:"re",\u30ED:"ro",\u308F:"wa",\u3090:"i",\u3091:"e",\u3092:"o",\u30EF:"wa",\u30F0:"i",\u30F1:"e",\u30F2:"o",\u304C:"ga",\u304E:"gi",\u3050:"gu",\u3052:"ge",\u3054:"go",\u30AC:"ga",\u30AE:"gi",\u30B0:"gu",\u30B2:"ge",\u30B4:"go",\u3056:"za",\u3058:"ji",\u305A:"zu",\u305C:"ze",\u305E:"zo",\u30B6:"za",\u30B8:"ji",\u30BA:"zu",\u30BC:"ze",\u30BE:"zo",\u3060:"da",\u3062:"ji",\u3065:"zu",\u3067:"de",\u3069:"do",\u30C0:"da",\u30C2:"ji",\u30C5:"zu",\u30C7:"de",\u30C9:"do",\u3070:"ba",\u3073:"bi",\u3076:"bu",\u3079:"be",\u307C:"bo",\u30D0:"ba",\u30D3:"bi",\u30D6:"bu",\u30D9:"be",\u30DC:"bo",\u3071:"pa",\u3074:"pi",\u3077:"pu",\u307A:"pe",\u307D:"po",\u30D1:"pa",\u30D4:"pi",\u30D7:"pu",\u30DA:"pe",\u30DD:"po",\u304D\u3083:"kya",\u304D\u3085:"kyu",\u304D\u3087:"kyo",\u3057\u3083:"sha",\u3057\u3085:"shu",\u3057\u3087:"sho",\u3061\u3083:"cha",\u3061\u3085:"chu",\u3061\u3087:"cho",\u306B\u3083:"nya",\u306B\u3085:"nyu",\u306B\u3087:"nyo",\u3072\u3083:"hya",\u3072\u3085:"hyu",\u3072\u3087:"hyo",\u307F\u3083:"mya",\u307F\u3085:"myu",\u307F\u3087:"myo",\u308A\u3083:"rya",\u308A\u3085:"ryu",\u308A\u3087:"ryo",\u30AD\u30E3:"kya",\u30AD\u30E5:"kyu",\u30AD\u30E7:"kyo",\u30B7\u30E3:"sha",\u30B7\u30E5:"shu",\u30B7\u30E7:"sho",\u30C1\u30E3:"cha",\u30C1\u30E5:"chu",\u30C1\u30E7:"cho",\u30CB\u30E3:"nya",\u30CB\u30E5:"nyu",\u30CB\u30E7:"nyo",\u30D2\u30E3:"hya",\u30D2\u30E5:"hyu",\u30D2\u30E7:"hyo",\u30DF\u30E3:"mya",\u30DF\u30E5:"myu",\u30DF\u30E7:"myo",\u30EA\u30E3:"rya",\u30EA\u30E5:"ryu",\u30EA\u30E7:"ryo",\u304E\u3083:"gya",\u304E\u3085:"gyu",\u304E\u3087:"gyo",\u3058\u3083:"ja",\u3058\u3085:"ju",\u3058\u3087:"jo",\u3062\u3083:"ja",\u3062\u3085:"ju",\u3062\u3087:"jo",\u3073\u3083:"bya",\u3073\u3085:"byu",\u3073\u3087:"byo",\u3074\u3083:"pya",\u3074\u3085:"pyu",\u3074\u3087:"pyo",\u30AE\u30E3:"gya",\u30AE\u30E5:"gyu",\u30AE\u30E7:"gyo",\u30B8\u30E3:"ja",\u30B8\u30E5:"ju",\u30B8\u30E7:"jo",\u30C2\u30E3:"ja",\u30C2\u30E5:"ju",\u30C2\u30E7:"jo",\u30D3\u30E3:"bya",\u30D3\u30E5:"byu",\u30D3\u30E7:"byo",\u30D4\u30E3:"pya",\u30D4\u30E5:"pyu",\u30D4\u30E7:"pyo",\u3041:"a",\u3043:"i",\u3045:"u",\u3047:"e",\u3049:"o",\u3083:"ya",\u3085:"yu",\u3087:"yo",\u308E:"wa",\u30A1:"a",\u30A3:"i",\u30A5:"u",\u30A7:"e",\u30A9:"o",\u30E3:"ya",\u30E5:"yu",\u30E7:"yo",\u30EE:"wa",\u30F5:"ka",\u30F6:"ke",\u3093:"n",\u30F3:"n","\u3000":" ",\u3044\u3047:"ye",\u3046\u3043:"wi",\u3046\u3047:"we",\u3046\u3049:"wo",\u304D\u3047:"kye",\u304F\u3041:"kwa",\u304F\u3043:"kwi",\u304F\u3047:"kwe",\u304F\u3049:"kwo",\u3050\u3041:"gwa",\u3050\u3043:"gwi",\u3050\u3047:"gwe",\u3050\u3049:"gwo",\u30A4\u30A7:"ye",\u30A6\u30A3:"wi",\u30A6\u30A7:"we",\u30A6\u30A9:"wo",\u30F4:"vu",\u30F4\u30A1:"va",\u30F4\u30A3:"vi",\u30F4\u30A7:"ve",\u30F4\u30A9:"vo",\u30F4\u30E5:"vyu",\u30F4\u30E7:"vyo",\u30AD\u30A7:"kya",\u30AF\u30A1:"kwa",\u30AF\u30A3:"kwi",\u30AF\u30A7:"kwe",\u30AF\u30A9:"kwo",\u30B0\u30A1:"gwa",\u30B0\u30A3:"gwi",\u30B0\u30A7:"gwe",\u30B0\u30A9:"gwo",\u3057\u3047:"she",\u3058\u3047:"je",\u3061\u3047:"che",\u3064\u3041:"tsa",\u3064\u3043:"tsi",\u3064\u3047:"tse",\u3064\u3049:"tso",\u3066\u3043:"ti",\u3066\u3085:"tyu",\u3067\u3043:"di",\u3067\u3085:"dyu",\u3068\u3045:"tu",\u3069\u3045:"du",\u306B\u3047:"nye",\u3072\u3047:"hye",\u3075\u3041:"fa",\u3075\u3043:"fi",\u3075\u3047:"fe",\u3075\u3049:"fo",\u3075\u3085:"fyu",\u3075\u3087:"fyo",\u30B7\u30A7:"she",\u30B8\u30A7:"je",\u30C1\u30A7:"che",\u30C4\u30A1:"tsa",\u30C4\u30A3:"tsi",\u30C4\u30A7:"tse",\u30C4\u30A9:"tso",\u30C6\u30A3:"ti",\u30C6\u30E5:"tyu",\u30C7\u30A3:"di",\u30C7\u30E5:"dyu",\u30C8\u30A5:"tu",\u30C9\u30A5:"du",\u30CB\u30A7:"nye",\u30D2\u30A7:"hye",\u30D5\u30A1:"fa",\u30D5\u30A3:"fi",\u30D5\u30A7:"fe",\u30D5\u30A9:"fo",\u30D5\u30E5:"fyu",\u30D5\u30E7:"fyo"}},e=/(っ|ッ)([bcdfghijklmnopqrstuvwyz])/gm,a=/っ|ッ/gm,i=0,s,v,o="";if(r===I.PASSPORT&&(t=t.replace(/ー/gm,"")),r===I.NIPPON||r===I.HEPBURN){let w=new RegExp(/(ん|ン)(?=あ|い|う|え|お|ア|イ|ウ|エ|オ|ぁ|ぃ|ぅ|ぇ|ぉ|ァ|ィ|ゥ|ェ|ォ|や|ゆ|よ|ヤ|ユ|ヨ|ゃ|ゅ|ょ|ャ|ュ|ョ)/g),k,_=[];for(;(k=w.exec(t))!==null;)_.push(k.index+1);if(_.length!==0){let F="";for(let A=0;A<_.length;A++)A===0?F+=`${t.slice(0,_[A])}'`:F+=`${t.slice(_[A-1],_[A])}'`;F+=t.slice(_[_.length-1]),t=F}}let g=t.length;for(;i<=g;)(v=n[r][t.substring(i,i+2)])?(o+=v,i+=2):(o+=(v=n[r][s=t.substring(i,i+1)])?v:s,i+=1);return o=o.replace(e,"$2$2"),(r===I.PASSPORT||r===I.HEPBURN)&&(o=o.replace(/cc/gm,"tc")),o=o.replace(a,"tsu"),r===I.PASSPORT&&(o=o.replace(/nm/gm,"mm"),o=o.replace(/nb/gm,"mb"),o=o.replace(/np/gm,"mp")),r===I.NIPPON&&(o=o.replace(/aー/gm,"\xE2"),o=o.replace(/iー/gm,"\xEE"),o=o.replace(/uー/gm,"\xFB"),o=o.replace(/eー/gm,"\xEA"),o=o.replace(/oー/gm,"\xF4")),r===I.HEPBURN&&(o=o.replace(/aー/gm,"\u0101"),o=o.replace(/iー/gm,"\u012B"),o=o.replace(/uー/gm,"\u016B"),o=o.replace(/eー/gm,"\u0113"),o=o.replace(/oー/gm,"\u014D")),o},Qt=function(t){for(let r=0;r<t.length;r++)Or(t[r].surface_form)?t[r].reading?Rr(t[r].reading)&&(t[r].reading=Xt(t[r].reading)):t[r].surface_form.split("").every(Zt)?t[r].reading=Xt(t[r].surface_form):t[r].reading=t[r].surface_form:t[r].reading=t[r].surface_form;for(let r=0;r<t.length;r++)t[r].pos&&t[r].pos==="\u52A9\u52D5\u8A5E"&&(t[r].surface_form==="\u3046"||t[r].surface_form==="\u30A6")&&r-1>=0&&t[r-1].pos&&t[r-1].pos==="\u52D5\u8A5E"&&(t[r-1].surface_form+="\u3046",t[r-1].pronunciation?t[r-1].pronunciation+="\u30FC":t[r-1].pronunciation=`${t[r-1].reading}\u30FC`,t[r-1].reading+="\u30A6",t.splice(r,1),r--);for(let r=0;r<t.length;r++)t[r].pos&&(t[r].pos==="\u52D5\u8A5E"||t[r].pos==="\u5F62\u5BB9\u8A5E")&&t[r].surface_form.length>1&&(t[r].surface_form[t[r].surface_form.length-1]==="\u3063"||t[r].surface_form[t[r].surface_form.length-1]==="\u30C3")&&r+1<t.length&&(t[r].surface_form+=t[r+1].surface_form,t[r].pronunciation?t[r].pronunciation+=t[r+1].pronunciation||t[r+1].reading:t[r].pronunciation=`${t[r].reading}${t[r+1].reading}`,t[r].reading+=t[r+1].reading,t.splice(r+1,1),r--);return t},tr=function(t,r){return Pr(t,r)}});var ir={};gt(ir,{getJapaneseReader:()=>Gr,releaseDictionary:()=>ar});async function Hr(t,r){let n=t+".dat.gz";if(!O||O.signal!==r){let a=fetch("https://raw.githubusercontent.com/IKI-AJA/lyric-stage/main/readings.zip",{signal:r}).then(async i=>{if(!i.ok)throw Error("Dictionary unavailable");let s=await i.arrayBuffer(),v=new DataView(s),o=new Map,g=new TextDecoder;for(let w=0;w+30<s.byteLength&&v.getUint32(w,!0)===67324752;){let k=v.getUint16(w+8,!0),_=v.getUint32(w+18,!0),F=v.getUint16(w+26,!0),A=w+30+F+v.getUint16(w+28,!0),j=g.decode(new Uint8Array(s,w+30,F));j.startsWith("panggung-lirik-readings/dict/")&&o.set(j.split("/").pop(),{method:k,data:s.slice(A,A+_)}),w=A+_}return o}).catch(()=>new Map);O={signal:r,request:a}}let e=(await O.request).get(n);if(r.throwIfAborted(),e){if(e.method===0)return new Response(e.data);if(e.method===8)return new Response(new Blob([e.data]).stream().pipeThrough(new DecompressionStream("deflate-raw")))}return fetch("https://unpkg.com/kuromoji@0.1.2/dict/"+n,{signal:r})}async function Vr(t,r){let n=await Hr(t,r);if(!n.ok)throw new Error(`Japanese dictionary unavailable: ${t}`);let e=new Uint8Array(await n.arrayBuffer());if(e[0]!==31||e[1]!==139)return e.buffer;let a=new Blob([e]).stream().pipeThrough(new DecompressionStream("gzip"),{signal:r});return new Response(a).arrayBuffer()}async function qr(t){let r=new nr.default,n=s=>Vr(s,t),e=await n("base"),a=await n("check");r.loadTrie(new Int32Array(e),new Int32Array(a)),r.loadConnectionCosts(new Int16Array(await n("cc"))),r.loadTokenInfoDictionaries(new Uint8Array(await n("tid")),new Uint8Array(await n("tid_pos")),new Uint8Array(await n("tid_map"))),r.loadUnknownDictionaries(new Uint8Array(await n("unk")),new Uint8Array(await n("unk_pos")),new Uint8Array(await n("unk_map")),new Uint8Array(await n("unk_char")),new Uint32Array(await n("unk_compat")),new Uint8Array(await n("unk_invoke"))),O?.signal===t&&(O=null);let i=new er.default(r);return s=>Wr(s,i)}function Gr(){if(!Y){let t=new AbortController;Z=t,Y=qr(t.signal).catch(r=>{throw Z===t&&ar(),r})}return Y}function ar(){O=null,Z?.abort(),Z=void 0,Y=void 0}function $r(t){if(!Lr.test(t.surface_form))return t.surface_form;if(t.pos==="\u52A9\u8A5E"){if(t.surface_form==="\u306F")return"wa";if(t.surface_form==="\u3078")return"e";if(t.surface_form==="\u3092")return"o"}let r=t.pronunciation||t.reading||t.surface_form;return Kr.test(r)?tr(r,"hepburn").replace(/[āīūēō]/gu,n=>Mr[n]):t.surface_form}function Wr(t,r){let n=0;return Qt(r.tokenize(t)).map(e=>{let a=t.indexOf(e.surface_form,n);return a===-1?null:(n=a+e.surface_form.length,{start:a,end:n,text:$r(e)})}).filter(Boolean)}var nr,er,O,Kr,Lr,Mr,Y,Z,or=yt(()=>{nr=Q(zt()),er=Q(Jt());rr();Kr=/[\p{Script=Hiragana}\p{Script=Katakana}\uff66-\uff9f]/u,Lr=/[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\uff66-\uff9f]/u,Mr={\u0101:"aa",\u012B:"ii",\u016B:"uu",\u0113:"ee",\u014D:"ou"}});var Zr={};gt(Zr,{convertTimeline:()=>Xr,releaseDictionary:()=>Yr});var ct=Q(vt()),ft=/[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\uff66-\uff9f]/u,sr=/[\uac00-\ud7a3]+/g,lt;Object.assign(ct.default.rules.hangul.rr.jong,{\u11C0\u110B\u1175:"ch",\u11AE\u110B\u1175:"j",\u11C2\u110B:""});function ur(t){return t.map(({text:r})=>r.trim()).filter(Boolean).join(" ").replace(/\s+([!?,.;:。、「」！？])/gu,"$1")}function ht(t){return t.replace(sr,r=>ct.default.hangulToLatin(r,"rr"))}function Jr(t,r){if(!t.text)return t;let n=t.text.normalize("NFC"),e=r&&ft.test(n)?r(n):[],a=0,i=new Set;for(let g of[...e,...Array.from(n.matchAll(sr),w=>({start:w.index,end:w.index+w[0].length}))])for(let w=g.start+1;w<g.end;w++)i.add(w);let s=[];for(let g of t.words){let w=g.text.normalize("NFC"),k=n.indexOf(w,a),_=s.at(-1);_&&k===a&&i.has(k)?(_.text+=w,_.end=g.end):s.push({...g,text:w}),k>=0&&(a=k+w.length)}a=0;let v=s.map(g=>{let w=g.text.normalize("NFC"),k=n.indexOf(w,a);if(k!==-1&&(a=k+w.length),!r||!ft.test(w))return{...g,text:ht(w)};let _=k===-1?[]:e.filter(j=>j.start<a&&j.end>k),F=_[0]?.start===k&&_.at(-1)?.end===a,A=ur(F?_:r(w));return{...g,text:ht(A||w)}}),o=ur(v);return{...t,text:ht(o||n),words:v}}async function Xr(t,r,n){let e;r&&t.some(({text:s})=>ft.test(s))&&(lt??=await Promise.resolve().then(()=>(or(),ir)),n.throwIfAborted(),e=await lt.getJapaneseReader());let a=[],i=performance.now()+8;for(let s of t)n.throwIfAborted(),a.push(Jr(s,e)),performance.now()>=i&&(await new Promise(v=>setTimeout(v,0)),i=performance.now()+8);return a}function Yr(){lt?.releaseDictionary()}return gr(Zr);})();
+
+    return readings;
+  }
+
   function loadLatinModule() {
-    const script = extensionScriptUrl || new URL("extensions/panggung-lirik.js", document.baseURI);
-    const moduleUrl = new URL("./node_modules/panggung-lirik-readings/latin.mjs", script);
-    latinModuleRequest ??= import(moduleUrl.href)
-      .then((module) => { latinModule = module; return module; })
-      .catch((error) => {
-        latinModuleRequest = undefined;
-        throw error;
-      });
+    if (latinModule) return Promise.resolve(latinModule);
+    const local = extensionScriptUrl && /^https?:.*\/extensions\/panggung-lirik\.js(?:[?#]|$)/i.test(extensionScriptUrl);
+    const url = local && new URL("./node_modules/panggung-lirik-readings/latin.js",extensionScriptUrl);
+    latinModuleRequest ??= (url ? import(url.href).catch(bundledReader) : Promise.resolve(bundledReader()))
+      .then(reader => latinModule = reader)
+      .catch(error => { latinModuleRequest = undefined; throw error; });
     return latinModuleRequest;
   }
 
@@ -1451,7 +1854,11 @@
         latinTimeline = lines;
         displayTimeline(lines);
       } catch {
-        if (!conversion.signal.aborted) notify("Could not load romanization. Try turning it on again.");
+        if (!conversion.signal.aborted) {
+          latinButton.setAttribute("aria-pressed","false");
+          latinEnabled = false;
+          notify("Romanization failed. Check your connection or offline readings package and retry.");
+        }
       } finally {
         if (latinConversion === conversion) {
           latinConversion = undefined;

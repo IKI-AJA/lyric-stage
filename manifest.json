@@ -1,0 +1,19 @@
+{
+  "name": "Lyric Stage",
+  "description": "Animated lyrics with 13 styles, word timing, album colors, LRC/TTML import and Korean and Japanese romanization.",
+  "preview": "preview.png",
+  "main": "panggung-lirik.js",
+  "readme": "README.md",
+  "authors": [
+    {
+      "name": "IKI-AJA",
+      "url": "https://github.com/IKI-AJA"
+    }
+  ],
+  "tags": [
+    "lyrics",
+    "karaoke",
+    "romanization",
+    "ttml"
+  ]
+}

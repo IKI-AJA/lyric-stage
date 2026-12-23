@@ -4,7 +4,15 @@ Follow each word in Spotify Desktop with a [Spicetify](https://spicetify.app/) e
 
 ![Silk Ribbon with sample lyrics and cover-based controls](preview.png)
 
-## Install on Windows
+## Install from Spicetify Marketplace
+
+1. Open **Marketplace → Extensions** in Spotify Desktop.
+2. Search for **Lyric Stage** by **IKI-AJA** and select **Install**.
+3. Reload Spotify if prompted, play a track and click **Lyric Stage** in the playback bar.
+
+Choose only one installation method to avoid duplicate controls. If you already installed the extension manually, use the disable commands below before installing the Marketplace version. If the listing has not reached your catalog yet, use the manual instructions.
+
+## Manual installation on Windows
 
 1. Make sure Spotify Desktop and Spicetify are working.
 2. Select **Code → Download ZIP**, extract the archive, and open PowerShell in the folder containing `panggung-lirik.js`.
@@ -42,12 +50,12 @@ The original filename keeps existing preferences, imported lyrics and per-track 
 - Press **F** for full screen or **Esc** to leave it while the stage has focus.
 - **Romanize** displays Korean and Japanese lyrics in Latin script. It preserves the original language.
 
-When a provider supplies only line timestamps, word timing is estimated. Lookups may send track IDs or song metadata to Spotify, LRCLIB, AMLL, LyricsDB and Better Lyrics. Romanization runs locally.
+When a provider supplies only line timestamps, word timing is estimated. Lookups may send track IDs or song metadata to Spotify, LRCLIB, AMLL, LyricsDB and Better Lyrics. Romanization runs locally. The Marketplace build includes both readers. Japanese romanization downloads Kuromoji 0.1.2 dictionary data from this repository on demand (about 15 MB), with UNPKG as a fallback. No lyrics are sent to the dictionary host. For offline use, install manually with the readings archive.
 
 ## Project files
 
 - [Extension](panggung-lirik.js) contains the player integration, lyric parsers and visual styles.
-- [Offline readings](readings.zip) includes the optional language modules and Japanese dictionary. The bundled modules include notices for Aromanize, Kuroshiro, Kuromoji, IPADIC and doublearray. Skip the Expand-Archive step if you do not need romanization.
+- [Offline readings](readings.zip) includes the optional language modules and Japanese dictionary. The bundled modules include notices for Aromanize, Kuroshiro, Kuromoji, IPADIC and doublearray. Skip the Expand-Archive step if you do not need the offline dictionary.
 - [Optional theme CSS](user.css) styles the Spotify navigation bar. Merge it into your Marketplace theme manually if desired. The extension works independently of it.
 
 ## Run checks
@@ -61,6 +69,8 @@ node test-sync.cjs
 ```
 
 ## Disable
+
+For Marketplace installs, select **Remove** on the extension card. For manual installs, run the following commands.
 
 ```powershell
 spicetify config extensions panggung-lirik.js-
