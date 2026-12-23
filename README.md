@@ -2,7 +2,13 @@
 
 Follow each word in Spotify Desktop with a [Spicetify](https://spicetify.app/) extension that runs inside the player. Open the center panel for everyday listening or switch to full screen for a sing-along.
 
-![Silk Ribbon with sample lyrics and cover-based controls](preview.png)
+![Silk Ribbon with cream lettering on a burgundy background](preview.png)
+
+*Merry Christmas, Please Don’t Call* by Bleachers · Silk Ribbon · Simulated playback
+
+| Ink Stroke | Still Water | Vinyl |
+| :---: | :---: | :---: |
+| [![Ink Stroke](ink.png)](ink.png) | [![Still Water](water.png)](water.png) | [![Vinyl](vinyl.png)](vinyl.png) |
 
 ## Install from Spicetify Marketplace
 
