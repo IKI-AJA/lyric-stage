@@ -2,13 +2,13 @@
 
 Follow each word in Spotify Desktop with a [Spicetify](https://spicetify.app/) extension that runs inside the player. Open the center panel for everyday listening or switch to full screen for a sing-along.
 
-![Silk Ribbon with cream lettering on a burgundy background](preview.png)
+![Silk Ribbon with cream lettering on a burgundy background](https://raw.githubusercontent.com/IKI-AJA/lyric-stage/6a289d2d5a3329ce6eaa8161074143eee7c3d52e/preview.png)
 
 *Merry Christmas, Please Don’t Call* by Bleachers · Silk Ribbon · Simulated playback
 
 | Ink Stroke | Still Water | Vinyl |
 | :---: | :---: | :---: |
-| [![Ink Stroke](ink.png)](ink.png) | [![Still Water](water.png)](water.png) | [![Vinyl](vinyl.png)](vinyl.png) |
+| [![Ink Stroke](https://raw.githubusercontent.com/IKI-AJA/lyric-stage/6a289d2d5a3329ce6eaa8161074143eee7c3d52e/ink.png)](https://raw.githubusercontent.com/IKI-AJA/lyric-stage/6a289d2d5a3329ce6eaa8161074143eee7c3d52e/ink.png) | [![Still Water](https://raw.githubusercontent.com/IKI-AJA/lyric-stage/6a289d2d5a3329ce6eaa8161074143eee7c3d52e/water.png)](https://raw.githubusercontent.com/IKI-AJA/lyric-stage/6a289d2d5a3329ce6eaa8161074143eee7c3d52e/water.png) | [![Vinyl](https://raw.githubusercontent.com/IKI-AJA/lyric-stage/6a289d2d5a3329ce6eaa8161074143eee7c3d52e/vinyl.png)](https://raw.githubusercontent.com/IKI-AJA/lyric-stage/6a289d2d5a3329ce6eaa8161074143eee7c3d52e/vinyl.png) |
 
 ## Install from Spicetify Marketplace
 
